@@ -5554,6 +5554,12 @@
       "elite": false
     },
     {
+      "id": "frenzy",
+      "name": "Frenzy",
+      "category": "G",
+      "elite": false
+    },
+    {
       "id": "kick",
       "name": "Kick",
       "category": "G",
