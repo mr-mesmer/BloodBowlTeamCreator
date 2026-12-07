@@ -1,8 +1,8 @@
 import { starGroupLabel } from '../lib/rules';
 import { useState } from 'react';
-import { ChevronDown, Plus, Shield, Star, Trash2, UserPlus, WandSparkles } from 'lucide-react';
-import { getPosition, getSkill, getStar } from '../lib/catalog';
-import { playerAdvancementCost } from '../lib/engine';
+import { ChevronDown, Crown, Plus, Shield, Star, Trash2, UserPlus, WandSparkles } from 'lucide-react';
+import { canBeTeamCaptain, getPosition, getSkill, getStar, hasTeamCaptain } from '../lib/catalog';
+import { isTeamCaptain, playerAdvancementCost } from '../lib/engine';
 import type { RosterState, Team } from '../lib/types';
 
 interface Props {
@@ -14,17 +14,33 @@ interface Props {
   onRemoveStar: (hireId: string) => void;
   onName: (playerId: string, name: string) => void;
   onPosition: (playerId: string, positionId: string) => void;
+  onCaptain: (playerId: string | null) => void;
   onSkills: (playerId: string) => void;
 }
 
-export function RosterTable({ roster, team, playerCount, onAdd, onRemove, onRemoveStar, onName, onPosition, onSkills }: Props) {
+export function RosterTable({ roster, team, playerCount, onAdd, onRemove, onRemoveStar, onName, onPosition, onCaptain, onSkills }: Props) {
   const [addOpen, setAddOpen] = useState(roster.players.length === 0);
   const positionCount = (positionId: string) => roster.players.filter((player) => player.positionId === positionId).length;
+  const showCaptain = hasTeamCaptain(team);
+  const captainIndex = showCaptain ? roster.players.findIndex((player) => isTeamCaptain(roster, team, player)) : -1;
 
   return (
     <section className="card roster-card">
       <div className="card-header roster-heading">
-        <div><h2>Players <span className={`count-badge ${playerCount >= 11 && playerCount <= 16 ? 'ok' : ''}`}>{playerCount} / 16</span></h2></div>
+        <div>
+          <h2>
+            Players <span className={`count-badge ${playerCount >= 11 && playerCount <= 16 ? 'ok' : ''}`}>{playerCount} / 16</span>
+            {showCaptain && (
+              <span className={`count-badge ${captainIndex >= 0 ? 'captain' : ''}`} title="Team Captain: gains free Pro and saves Team Re-rolls on a natural 6 while on the pitch">
+                <Crown size={10} />
+                {captainIndex >= 0 ? `Captain #${String(captainIndex + 1).padStart(2, '0')}` : 'No captain'}
+              </span>
+            )}
+          </h2>
+          {showCaptain && (
+            <p className="roster-subtitle">Team Captain: nominate one non-Big Guy for free Pro (+0k) and a 6+ Team Re-roll save while on the pitch.</p>
+          )}
+        </div>
         <button className="button button-primary" onClick={() => setAddOpen((value) => !value)} aria-expanded={addOpen}>
           <Plus size={17} /> Add player <ChevronDown size={15} className={addOpen ? 'rotate' : ''} />
         </button>
@@ -67,8 +83,10 @@ export function RosterTable({ roster, team, playerCount, onAdd, onRemove, onRemo
                 const position = getPosition(team, player.positionId);
                 if (!position) return null;
                 const advancement = playerAdvancementCost(player);
+                const captain = isTeamCaptain(roster, team, player);
+                const captainEligible = canBeTeamCaptain(team, position);
                 return (
-                  <tr key={player.id}>
+                  <tr key={player.id} className={captain ? 'captain-row' : undefined}>
                     <td className="row-number">{String(index + 1).padStart(2, '0')}</td>
                     <td className="player-cell">
                       <input className="player-name-input" value={player.name} onChange={(event) => onName(player.id, event.target.value)} placeholder="Player name" aria-label={`Player name ${index + 1}`} />
@@ -79,13 +97,34 @@ export function RosterTable({ roster, team, playerCount, onAdd, onRemove, onRemo
                     {(['MA', 'ST', 'AG', 'PA', 'AV'] as const).map((stat) => <td key={stat} className="stat-cell">{position.stats[stat]}</td>)}
                     <td className="skills-cell">
                       <div className="base-skills">{position.skills.join(' · ') || '—'}</div>
-                      {player.skills.length > 0 && <div className="added-skill-list">
+                      {(captain || player.skills.length > 0) && <div className="added-skill-list">
+                        {captain && (
+                          <span className="skill-pill captain" title="Team Captain: free Pro skill (+0k), does not count as a stack">
+                            <Crown size={9} />Pro<i>C</i>
+                          </span>
+                        )}
                         {player.skills.map((added) => {
                           const skill = getSkill(added.skillId);
                           return skill ? <span key={added.skillId} className={`skill-pill ${added.type}`} title={`${added.type === 'primary' ? 'Primary' : 'Secondary'}${skill.elite ? ' · Elite' : ''}`}>{skill.name}{skill.elite && <i>É</i>}</span> : null;
                         })}
                       </div>}
-                      <button className="skill-add-button" onClick={() => onSkills(player.id)}><WandSparkles size={13} />{player.skills.length ? 'Edit' : 'Skill'}{advancement > 0 && <span>+{advancement}k</span>}</button>
+                      <div className="skill-actions">
+                        <button className="skill-add-button" onClick={() => onSkills(player.id)}><WandSparkles size={13} />{player.skills.length ? 'Edit' : 'Skill'}{advancement > 0 && <span>+{advancement}k</span>}</button>
+                        {showCaptain && (
+                          <button
+                            className={`captain-toggle-button ${captain ? 'active' : ''}`}
+                            disabled={!captainEligible}
+                            aria-pressed={captain}
+                            aria-label={captain ? `Remove Team Captain from player ${index + 1}` : `Nominate player ${index + 1} as Team Captain`}
+                            title={captainEligible
+                              ? (captain ? 'Remove Team Captain nomination' : 'Nominate as Team Captain (free Pro, 6+ re-roll save)')
+                              : 'Big Guys cannot be nominated as Team Captain'}
+                            onClick={() => onCaptain(captain ? null : player.id)}
+                          >
+                            <Crown size={12} />{captain ? 'Team Captain' : 'Captain'}
+                          </button>
+                        )}
+                      </div>
                     </td>
                     <td className="cost-cell">{position.cost}k</td>
                     <td><button className="row-action" onClick={() => onRemove(player.id)} aria-label={`Remove player ${index + 1}`}><Trash2 size={16} /></button></td>

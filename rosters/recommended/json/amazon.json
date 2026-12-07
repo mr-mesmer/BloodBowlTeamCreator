@@ -6,6 +6,7 @@
   "teamId": "amazon",
   "league": "Lustrian Superleague",
   "favoured": "",
+  "captainId": null,
   "players": [
     {
       "id": "recommended-amazon-01",

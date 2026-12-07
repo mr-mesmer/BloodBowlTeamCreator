@@ -6,6 +6,7 @@
   "teamId": "norse",
   "league": "Chaos Clash",
   "favoured": "",
+  "captainId": null,
   "players": [
     {
       "id": "recommended-norse-01",

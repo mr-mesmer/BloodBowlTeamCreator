@@ -1,6 +1,12 @@
-import { catalog, getPosition, getSkill, getStar, getTeam, normalizeBaseSkill, normalizeName } from './catalog';
+import { canBeTeamCaptain, catalog, getPosition, getSkill, getStar, getTeam, hasTeamCaptain, isBigGuyPosition, normalizeBaseSkill, normalizeName } from './catalog';
 import { COACHES, RULE_PACK, SPONSORS, getInducements, starSurcharge, tierRules } from './rules';
 import type { AddedSkill, RosterCalculations, RosterPlayer, RosterState, StarPlayer, Team, ValidationMessage } from './types';
+
+export function isTeamCaptain(roster: RosterState, team: Team, player: RosterPlayer): boolean {
+  if (roster.captainId !== player.id) return false;
+  const position = getPosition(team, player.positionId);
+  return Boolean(position && canBeTeamCaptain(team, position));
+}
 
 export function effectiveTags(team: Team, roster: RosterState) {
   const tags = new Set<string>();
@@ -63,6 +69,8 @@ export function calculateRoster(roster: RosterState): RosterCalculations {
   let insignificant = 0;
   let nonInsignificant = 0;
   const positionCounts = new Map<string, number>();
+  const teamAllowsCaptain = hasTeamCaptain(team);
+  const captainId = roster.captainId ?? null;
 
   for (const player of roster.players) {
     const position = getPosition(team, player.positionId);
@@ -86,6 +94,7 @@ export function calculateRoster(roster: RosterState): RosterCalculations {
       errors.push(message(`stack-type-${player.id}`, `${position.name}: a stack may only consist of two Primary skills.`));
     }
 
+    const isCaptain = teamAllowsCaptain && captainId === player.id && !isBigGuyPosition(position);
     const baseSkills = new Set(position.skills.map(normalizeBaseSkill));
     const addedNames = new Set<string>();
     for (const added of player.skills) {
@@ -101,8 +110,26 @@ export function calculateRoster(roster: RosterState): RosterCalculations {
       const normalized = normalizeName(skill.name);
       if (baseSkills.has(normalized) || addedNames.has(normalized)) {
         errors.push(message(`skill-duplicate-${player.id}-${added.skillId}`, `${position.name}: skill ${skill.name} was added twice or the player already has it.`));
+      } else if (isCaptain && normalized === 'pro') {
+        errors.push(message(`skill-duplicate-${player.id}-${added.skillId}`, `${position.name}: Pro is already granted for free by Team Captain.`));
       }
       addedNames.add(normalized);
+    }
+  }
+
+  if (captainId !== null) {
+    if (!teamAllowsCaptain) {
+      errors.push(message('captain-access', `${team.name} does not have the Team Captain special rule.`));
+    } else {
+      const captain = roster.players.find((player) => player.id === captainId);
+      if (!captain) {
+        errors.push(message('captain-missing', 'Selected Team Captain is not a regular player on the roster.'));
+      } else {
+        const captainPosition = getPosition(team, captain.positionId);
+        if (captainPosition && isBigGuyPosition(captainPosition)) {
+          errors.push(message('captain-big-guy', `${captainPosition.name}: a Big Guy cannot be nominated as Team Captain.`));
+        }
+      }
     }
   }
 

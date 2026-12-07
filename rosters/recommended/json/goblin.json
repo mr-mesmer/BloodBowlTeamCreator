@@ -6,6 +6,7 @@
   "teamId": "goblin",
   "league": "Badlands Brawl",
   "favoured": "",
+  "captainId": null,
   "players": [
     {
       "id": "recommended-goblin-01",

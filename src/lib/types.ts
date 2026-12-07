@@ -102,6 +102,7 @@ export interface RosterState {
   teamId: string;
   league: string;
   favoured: string;
+  captainId: string | null;
   players: RosterPlayer[];
   stars: StarHire[];
   staff: StaffState;

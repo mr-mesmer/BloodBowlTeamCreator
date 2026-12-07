@@ -6,6 +6,7 @@
   "teamId": "gnome",
   "league": "Woodland League",
   "favoured": "",
+  "captainId": null,
   "players": [
     {
       "id": "recommended-gnome-01",

@@ -6,6 +6,7 @@
   "teamId": "dark-elf",
   "league": "Elven Kingdoms League",
   "favoured": "",
+  "captainId": null,
   "players": [
     {
       "id": "recommended-dark-elf-01",

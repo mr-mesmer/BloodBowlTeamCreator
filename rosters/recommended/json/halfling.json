@@ -6,6 +6,7 @@
   "teamId": "halfling",
   "league": "Woodland League",
   "favoured": "",
+  "captainId": null,
   "players": [
     {
       "id": "recommended-halfling-01",

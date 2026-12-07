@@ -6,6 +6,7 @@
   "teamId": "vampire",
   "league": "Sylvanian Spotlight",
   "favoured": "",
+  "captainId": null,
   "players": [
     {
       "id": "recommended-vampire-01",

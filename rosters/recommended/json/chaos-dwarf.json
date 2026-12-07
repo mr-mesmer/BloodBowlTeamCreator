@@ -6,6 +6,7 @@
   "teamId": "chaos-dwarf",
   "league": "Badlands Brawl",
   "favoured": "",
+  "captainId": null,
   "players": [
     {
       "id": "recommended-chaos-dwarf-01",

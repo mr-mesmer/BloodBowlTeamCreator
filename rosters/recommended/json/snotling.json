@@ -6,6 +6,7 @@
   "teamId": "snotling",
   "league": "Underworld Challenge",
   "favoured": "",
+  "captainId": null,
   "players": [
     {
       "id": "recommended-snotling-01",

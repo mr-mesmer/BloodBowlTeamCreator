@@ -6,6 +6,7 @@
   "teamId": "dwarf",
   "league": "Worlds Edge Superleague",
   "favoured": "",
+  "captainId": null,
   "players": [
     {
       "id": "recommended-dwarf-01",

@@ -6,6 +6,7 @@
   "teamId": "night-goblin",
   "league": "Underworld Challenge",
   "favoured": "",
+  "captainId": null,
   "players": [
     {
       "id": "recommended-night-goblin-01",

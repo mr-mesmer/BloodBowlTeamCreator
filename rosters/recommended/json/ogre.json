@@ -6,6 +6,7 @@
   "teamId": "ogre",
   "league": "Badlands Brawl",
   "favoured": "",
+  "captainId": null,
   "players": [
     {
       "id": "recommended-ogre-01",

@@ -6,6 +6,7 @@
   "teamId": "slann",
   "league": "Lustrian Superleague",
   "favoured": "",
+  "captainId": null,
   "players": [
     {
       "id": "recommended-slann-01",

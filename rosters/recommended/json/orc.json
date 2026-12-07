@@ -6,11 +6,12 @@
   "teamId": "orc",
   "league": "Badlands Brawl",
   "favoured": "",
+  "captainId": "recommended-orc-01",
   "players": [
     {
       "id": "recommended-orc-01",
       "positionId": "orc-4",
-      "name": "Team Captain — Pro for free",
+      "name": "",
       "skills": [
         {
           "skillId": "block",
