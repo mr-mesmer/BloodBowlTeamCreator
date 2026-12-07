@@ -6,6 +6,7 @@
   "teamId": "nurgle",
   "league": "Chaos Clash",
   "favoured": "",
+  "captainId": null,
   "players": [
     {
       "id": "recommended-nurgle-01",

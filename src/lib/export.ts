@@ -1,6 +1,6 @@
 import { starGroupLabel } from './rules';
-import { getPosition, getSkill, getStar } from './catalog';
-import { calculateRoster } from './engine';
+import { getPosition, getSkill, getStar, hasTeamCaptain } from './catalog';
+import { calculateRoster, isTeamCaptain } from './engine';
 import { COACHES, SPONSORS, getInducements, starSurcharge } from './rules';
 import type { RosterState } from './types';
 
@@ -8,23 +8,34 @@ export const k = (value: number) => `${value}k`;
 
 export function rosterToText(roster: RosterState) {
   const calc = calculateRoster(roster);
+  const captainIndex = hasTeamCaptain(calc.team)
+    ? roster.players.findIndex((player) => isTeamCaptain(roster, calc.team, player))
+    : -1;
+  const captainPlayer = captainIndex >= 0 ? roster.players[captainIndex] : undefined;
+  const captainPosition = captainPlayer ? getPosition(calc.team, captainPlayer.positionId) : undefined;
+  const captainLine = captainPlayer && captainPosition
+    ? `Team Captain: #${captainIndex + 1} ${captainPlayer.name ? `${captainPlayer.name} · ` : ''}${captainPosition.name} (Pro, free)`
+    : '';
   const lines: string[] = [
     (roster.name || 'Untitled').toUpperCase(),
     `${calc.team.name} · Tier ${calc.team.tier} · ${roster.league}`,
     roster.coach ? `Coach: ${roster.coach}` : '',
     `Players: ${calc.playerCount} · Team Budget: ${calc.teamCost}/${calc.teamBudget}k · Skill Gold: ${calc.skillCost}/${calc.skillBudget}k`,
+    captainLine,
     '',
     'PLAYERS',
   ];
   roster.players.forEach((player, index) => {
     const position = getPosition(calc.team, player.positionId);
     if (!position) return;
+    const captain = isTeamCaptain(roster, calc.team, player);
+    const baseSkills = captain ? [...position.skills, 'Pro (Team Captain, free)'] : position.skills;
     const added = player.skills.map((item) => {
       const skill = getSkill(item.skillId);
       return skill ? `${skill.name} (${item.type === 'primary' ? 'P' : 'S'}${skill.elite ? ', Elite' : ''})` : '';
     }).filter(Boolean).join(', ');
-    lines.push(`${index + 1}. ${player.name || '—'} · ${position.name} · ${position.cost}k`);
-    lines.push(`   ${position.skills.join(', ') || 'No base skills'}${added ? ` + ${added}` : ''}`);
+    lines.push(`${index + 1}. ${player.name || '—'} · ${position.name}${captain ? ' [Team Captain]' : ''} · ${position.cost}k`);
+    lines.push(`   ${baseSkills.join(', ') || 'No base skills'}${added ? ` + ${added}` : ''}`);
   });
   if (roster.stars.length) {
     lines.push('', 'STAR PLAYERS');

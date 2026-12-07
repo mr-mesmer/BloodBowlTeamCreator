@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { AlertCircle, Check, ChevronDown } from 'lucide-react';
-import type { RosterCalculations } from '../lib/types';
+import { hasTeamCaptain } from '../lib/catalog';
+import { isTeamCaptain } from '../lib/engine';
+import type { RosterCalculations, RosterState } from '../lib/types';
 import { Progress } from './UI';
 
 export function BudgetCards({ calc }: { calc: RosterCalculations }) {
@@ -24,10 +26,15 @@ export function BudgetCards({ calc }: { calc: RosterCalculations }) {
   );
 }
 
-export function ValidationBar({ calc }: { calc: RosterCalculations }) {
+export function ValidationBar({ calc, roster }: { calc: RosterCalculations; roster: RosterState }) {
   const [open, setOpen] = useState(false);
   if (calc.valid) {
-    return <div className="validation-bar valid"><Check size={15} /><strong>Roster ready</strong><span>{calc.playerCount} players · Secondary {calc.secondaryCount}/3 · stacks {calc.stackCount}/3</span></div>;
+    const showCaptain = hasTeamCaptain(calc.team);
+    const captainIndex = showCaptain ? roster.players.findIndex((player) => isTeamCaptain(roster, calc.team, player)) : -1;
+    const captainSummary = showCaptain
+      ? ` · ${captainIndex >= 0 ? `Captain #${String(captainIndex + 1).padStart(2, '0')}` : 'No captain'}`
+      : '';
+    return <div className="validation-bar valid"><Check size={15} /><strong>Roster ready</strong><span>{calc.playerCount} players{captainSummary} · Secondary {calc.secondaryCount}/3 · stacks {calc.stackCount}/3</span></div>;
   }
   return (
     <div className={`validation-bar invalid ${open ? 'open' : ''}`}>

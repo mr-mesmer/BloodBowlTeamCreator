@@ -6,6 +6,7 @@
   "teamId": "chaos-renegades",
   "league": "Chaos Clash",
   "favoured": "Undivided",
+  "captainId": null,
   "players": [
     {
       "id": "recommended-chaos-renegades-01",

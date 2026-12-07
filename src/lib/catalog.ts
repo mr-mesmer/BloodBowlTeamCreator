@@ -26,3 +26,15 @@ export function normalizeName(value: string) {
 export function normalizeBaseSkill(value: string) {
   return normalizeName(value.replace(/\(\s*\+?\d+\+?\s*\)/g, ''));
 }
+
+export function isBigGuyPosition(position: Position): boolean {
+  return position.bigGuy || /\bbig guy\b/i.test(position.role);
+}
+
+export function hasTeamCaptain(team: Team): boolean {
+  return team.specialRules.includes('Team Captain');
+}
+
+export function canBeTeamCaptain(team: Team, position: Position): boolean {
+  return hasTeamCaptain(team) && !isBigGuyPosition(position);
+}

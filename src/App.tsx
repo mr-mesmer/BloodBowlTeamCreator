@@ -6,7 +6,7 @@ import { PrintRoster } from './components/PrintRoster';
 import { RosterTable } from './components/RosterTable';
 import { SkillModal } from './components/SkillModal';
 import { StarsSection } from './components/StarsSection';
-import { catalog, getPosition } from './lib/catalog';
+import { canBeTeamCaptain, catalog, getPosition, hasTeamCaptain } from './lib/catalog';
 import { calculateRoster } from './lib/engine';
 import { downloadJson, downloadText } from './lib/export';
 import { createPlayer, createRoster, sanitizeRoster, touch, uid, CURRENT_ROSTER_KEY } from './lib/state';
@@ -63,6 +63,27 @@ export default function App() {
 
   const skillPlayer = roster.players.find((player) => player.id === skillPlayerId);
   const skillPosition = skillPlayer ? getPosition(team, skillPlayer.positionId) : undefined;
+  const teamHasCaptain = hasTeamCaptain(team);
+  const hasEligibleCaptain = teamHasCaptain && roster.players.some((player) => {
+    const position = getPosition(team, player.positionId);
+    return Boolean(position && canBeTeamCaptain(team, position));
+  });
+
+  const setCaptain = (playerId: string | null) => update((current) => {
+    if (!playerId) return { ...current, captainId: null };
+    const target = current.players.find((player) => player.id === playerId);
+    const position = target ? getPosition(team, target.positionId) : undefined;
+    if (!target || !position || !canBeTeamCaptain(team, position)) return current;
+    return {
+      ...current,
+      captainId: playerId,
+      players: current.players.map((player) => (
+        player.id === playerId
+          ? { ...player, skills: player.skills.filter((skill) => skill.skillId !== 'pro') }
+          : player
+      )),
+    };
+  });
 
   return (
     <div className="app-shell">
@@ -93,19 +114,47 @@ export default function App() {
             <label className="field"><span>Coach</span><input value={roster.coach} maxLength={100} onChange={(event) => update((current) => ({ ...current, coach: event.target.value }))} placeholder="Optional" /></label>
             <label className="field"><span>League</span><select value={roster.league} onChange={(event) => update((current) => ({ ...current, league: event.target.value }))} disabled={team.leagues.length <= 1}>{team.leagues.map((league) => <option key={league}>{league}</option>)}</select></label>
             {team.favouredOptions.length > 0 && <label className="field"><span>Favoured of…</span><select value={roster.favoured} onChange={(event) => update((current) => ({ ...current, favoured: event.target.value }))}>{team.favouredOptions.map((option) => <option key={option} value={option}>{option}</option>)}</select></label>}
+            {teamHasCaptain && (
+              <label className="field">
+                <span>Team Captain</span>
+                <select value={roster.captainId ?? ''} disabled={!hasEligibleCaptain} onChange={(event) => setCaptain(event.target.value || null)}>
+                  <option value="">{hasEligibleCaptain ? 'None' : (roster.players.length === 0 ? 'Add players first' : 'No eligible players')}</option>
+                  {roster.players.map((player, index) => {
+                    const position = getPosition(team, player.positionId);
+                    if (!position) return null;
+                    const eligible = canBeTeamCaptain(team, position);
+                    const label = `#${String(index + 1).padStart(2, '0')} ${player.name ? `${player.name} · ` : ''}${position.name}${eligible ? '' : ' (Big Guy)'}`;
+                    return <option key={player.id} value={player.id} disabled={!eligible}>{label}</option>;
+                  })}
+                </select>
+              </label>
+            )}
           </div>
         </section>
 
         <BudgetCards calc={calc} />
-        <ValidationBar calc={calc} />
+        <ValidationBar calc={calc} roster={roster} />
 
         <div className="builder-main">
           <RosterTable roster={roster} team={team} playerCount={calc.playerCount}
             onAdd={(positionId) => update((current) => ({ ...current, players: [...current.players, createPlayer(positionId)] }))}
-            onRemove={(playerId) => update((current) => ({ ...current, players: current.players.filter((player) => player.id !== playerId) }))}
+            onRemove={(playerId) => update((current) => ({
+              ...current,
+              captainId: current.captainId === playerId ? null : current.captainId,
+              players: current.players.filter((player) => player.id !== playerId),
+            }))}
             onRemoveStar={(hireId) => update((current) => ({ ...current, stars: current.stars.filter((hire) => hire.id !== hireId) }))}
             onName={(playerId, name) => update((current) => ({ ...current, players: current.players.map((player) => player.id === playerId ? { ...player, name } : player) }))}
-            onPosition={(playerId, positionId) => update((current) => ({ ...current, players: current.players.map((player) => player.id === playerId ? { ...player, positionId, skills: [] } : player) }))}
+            onPosition={(playerId, positionId) => update((current) => {
+              const nextPosition = getPosition(team, positionId);
+              const keepCaptain = current.captainId !== playerId || Boolean(nextPosition && canBeTeamCaptain(team, nextPosition));
+              return {
+                ...current,
+                captainId: keepCaptain ? current.captainId : null,
+                players: current.players.map((player) => player.id === playerId ? { ...player, positionId, skills: [] } : player),
+              };
+            })}
+            onCaptain={setCaptain}
             onSkills={setSkillPlayerId}
           />
           <StarsSection roster={roster} calc={calc}

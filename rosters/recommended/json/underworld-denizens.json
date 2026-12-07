@@ -6,6 +6,7 @@
   "teamId": "underworld-denizens",
   "league": "Underworld Challenge",
   "favoured": "",
+  "captainId": null,
   "players": [
     {
       "id": "recommended-underworld-denizens-01",

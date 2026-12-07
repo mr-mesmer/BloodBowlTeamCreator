@@ -167,21 +167,23 @@ def expand(entry: dict[str, Any], team: dict[str, Any], skills: dict[str, Any], 
             players.append({
                 'id': f"recommended-{team['id']}-{number:02}",
                 'positionId': position['id'],
-                # RosterState has no captain field; preserve nomination visibly
-                # without pretending that free Pro is a paid advancement.
-                'name': 'Team Captain — Pro for free' if number == entry['captain'] else '',
+                'name': '',
                 'skills': [s.copy() for s in added],
             })
     require(entry['captain'] is None or 1 <= entry['captain'] <= len(players), 'Неверный номер капитана')
     has_captain = 'Team Captain' in team['specialRules']
     require(has_captain == (entry['captain'] is not None), 'Нужно явно назначить только разрешённого капитана')
+    captain_id = None
     if has_captain:
-        pos = positions[players[entry['captain'] - 1]['positionId']]
+        captain_player = players[entry['captain'] - 1]
+        pos = positions[captain_player['positionId']]
         require('Big Guy' not in pos['role'] and not pos['bigGuy'], 'Big Guy не может быть капитаном')
+        captain_id = captain_player['id']
     return {
         'version': 1, 'id': f"recommended-{team['id']}",
         'name': f"{team['name']} — {entry['title']}", 'coach': '',
         'teamId': team['id'], 'league': entry['league'], 'favoured': entry['favoured'],
+        'captainId': captain_id,
         'players': players,
         'stars': [{'id': f"recommended-{team['id']}-star-{i + 1}", 'starId': star_id}
                   for i, star_id in enumerate(entry['stars'])],
@@ -210,6 +212,14 @@ def validate(roster: dict[str, Any], team: dict[str, Any], skills: dict[str, Any
     players_cost = advancement_cost = secondaries = stacks = big_guys = insignificant = 0
     all_ids = [p['id'] for p in roster['players']] + [s['id'] for s in roster['stars']]
     require(len(all_ids) == len(set(all_ids)), 'Повтор идентификатора игрока')
+    has_captain_rule = 'Team Captain' in team['specialRules']
+    captain_id = roster.get('captainId')
+    if captain_id is not None:
+        require(has_captain_rule, 'У команды нет спецправила Team Captain')
+        captain_player = next((p for p in roster['players'] if p['id'] == captain_id), None)
+        require(captain_player is not None, 'Выбранный Team Captain не найден среди игроков')
+        captain_position = positions[captain_player['positionId']]
+        require(not captain_position['bigGuy'] and 'Big Guy' not in captain_position['role'], 'Big Guy не может быть капитаном')
     for player in roster['players']:
         require(player['positionId'] in positions, 'Позиция из другой команды')
         position = positions[player['positionId']]
@@ -225,6 +235,8 @@ def validate(roster: dict[str, Any], team: dict[str, Any], skills: dict[str, Any
         if len(added) == 2:
             require(all(s['type'] == 'primary' for s in added), 'Стак может содержать только Primary')
         used = set(base)
+        if has_captain_rule and captain_id == player['id']:
+            used.add('pro')
         for item in added:
             require(item['type'] in {'primary', 'secondary'}, 'Неизвестный тип навыка')
             require(item['skillId'] in skills, 'Неизвестный навык')
@@ -305,7 +317,7 @@ def validate(roster: dict[str, Any], team: dict[str, Any], skills: dict[str, Any
             'onlyPrimaryStacks', 'maxThreeSecondary', 'maxThreeStacks', 'noStatIncreases',
             'positionalLimits', 'sharedBigGuyLimits', 'elevenToSixteenPlayers', 'insignificant',
             'starWhitelist', 'starLeagueAndGroup', 'starSkillRestrictions', 'staffAndInducements',
-            'uniqueContracts',
+            'uniqueContracts', 'teamCaptain',
         ]},
     }
 
@@ -352,7 +364,7 @@ def render_team(index: int, entry: dict[str, Any], roster: dict[str, Any], calc:
         cursor += count
     lines.extend(['', f"**Игроки и звёзды:** {calc['playersCost']}k + {calc['starsCost']}k = {calc['playersCost'] + calc['starsCost']}k Team Budget.", ''])
     if entry['captain'] is not None:
-        lines.extend([f"**Team Captain — №{entry['captain']}: Pro for free**, не покупаемый навык и не стак; назначение сохранено в имени игрока в JSON.", ''])
+        lines.extend([f"**Team Captain — №{entry['captain']}: Pro for free**, не покупаемый навык и не стак; назначение сохранено в `captainId` (`{roster['captainId']}`) в JSON.", ''])
     lines.append(f"**Рероллы:** {roster['staff']['rerolls']} купленных × {team['rerollCost']}k = {roster['staff']['rerolls'] * team['rerollCost']}k.")
     leader_count = sum(s['skillId'] == 'leader' for p in roster['players'] for s in p['skills'])
     leader_count += sum(any(normalize(s) == 'leader' for s in member['skills']) for hire in roster['stars'] for member in stars[hire['starId']]['members'])

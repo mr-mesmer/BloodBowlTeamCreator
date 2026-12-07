@@ -6,6 +6,7 @@
   "teamId": "skaven",
   "league": "Underworld Challenge",
   "favoured": "",
+  "captainId": null,
   "players": [
     {
       "id": "recommended-skaven-01",

@@ -6,6 +6,7 @@
   "teamId": "wood-elf",
   "league": "Elven Kingdoms League",
   "favoured": "",
+  "captainId": null,
   "players": [
     {
       "id": "recommended-wood-elf-01",

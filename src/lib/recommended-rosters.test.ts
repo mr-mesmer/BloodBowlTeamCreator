@@ -103,10 +103,16 @@ describe('recommended tournament roster collection', () => {
     const player = roster.players[choice.captain - 1];
     const position = getPosition(getTeam(id), player.positionId)!;
     expect(position.role).not.toContain('Big Guy');
-    expect(player.name).toContain('Team Captain');
-    expect(player.name).toContain('Pro for free');
+    expect(roster.captainId).toBe(player.id);
     expect(player.skills.some((skill) => skill.skillId === 'pro')).toBe(false);
     expect(calculateRoster(roster).stackCount).toBe(0);
+  });
+
+  it('sets captainId to null on all teams without the Team Captain special rule', () => {
+    for (const row of rows) {
+      if (row.teamId === 'human' || row.teamId === 'orc') continue;
+      expect(load(row.teamId).captainId, row.teamId).toBeNull();
+    }
   });
 
   it('charges the BB2025 Secondary premiums used by the recommendations', () => {
@@ -218,6 +224,21 @@ describe('illegal edits to recommended rosters are rejected', () => {
     const roster = load('orc');
     roster.players.push({ id: 'third-big-un', positionId: 'orc-4', name: '', skills: [] });
     expect(errors(roster)).toContain('limit-orc-4');
+  });
+
+  it('rejects Big Guy captains, duplicate Pro on captains, and captains on other teams', () => {
+    const human = load('human');
+    human.captainId = human.players.find((p) => p.positionId === 'human-5')!.id;
+    expect(errors(human)).toContain('captain-big-guy');
+
+    const orc = load('orc');
+    const orcCaptain = orc.players.find((p) => p.id === orc.captainId)!;
+    orcCaptain.skills.push({ skillId: 'pro', type: 'primary' });
+    expect(errors(orc)).toContain(`skill-duplicate-${orcCaptain.id}-pro`);
+
+    const amazon = load('amazon');
+    amazon.captainId = amazon.players[0].id;
+    expect(errors(amazon)).toContain('captain-access');
   });
 
   it('enforces the minimum eleven and maximum sixteen including stars', () => {

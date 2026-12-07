@@ -6,6 +6,7 @@
   "teamId": "elven-union",
   "league": "Elven Kingdoms League",
   "favoured": "",
+  "captainId": null,
   "players": [
     {
       "id": "recommended-elven-union-01",

@@ -1,4 +1,4 @@
-import { getTeam } from './catalog';
+import { canBeTeamCaptain, getPosition, getTeam } from './catalog';
 import type { RosterPlayer, RosterState } from './types';
 
 export const CURRENT_ROSTER_KEY = 'dugout.current.v1';
@@ -20,6 +20,7 @@ export function createRoster(teamId = 'human'): RosterState {
     teamId: team.id,
     league: team.leagues[0] ?? '',
     favoured: team.favouredOptions[0] ?? '',
+    captainId: null,
     players: [],
     stars: [],
     staff: { rerolls: 0, apothecary: 0, assistants: 0, cheerleaders: 0, fans: 0 },
@@ -43,6 +44,20 @@ export function sanitizeRoster(input: unknown): RosterState {
   const raw = input as Partial<RosterState>;
   const base = createRoster(typeof raw.teamId === 'string' ? raw.teamId : 'human');
   const team = getTeam(base.teamId);
+  const players: RosterPlayer[] = Array.isArray(raw.players) ? raw.players.slice(0, 32).map((player) => ({
+    id: typeof player.id === 'string' ? player.id : uid('player'),
+    positionId: typeof player.positionId === 'string' ? player.positionId : '',
+    name: typeof player.name === 'string' ? player.name.slice(0, 80) : '',
+    skills: Array.isArray(player.skills) ? player.skills.slice(0, 4).flatMap((added) => {
+      if (!added || typeof added.skillId !== 'string') return [];
+      return [{ skillId: added.skillId, type: added.type === 'secondary' ? 'secondary' as const : 'primary' as const }];
+    }) : [],
+  })) : [];
+  const captainId = typeof raw.captainId === 'string' && players.some((player) => {
+    if (player.id !== raw.captainId) return false;
+    const position = getPosition(team, player.positionId);
+    return Boolean(position && canBeTeamCaptain(team, position));
+  }) ? raw.captainId : null;
   const roster: RosterState = {
     ...base,
     id: typeof raw.id === 'string' ? raw.id : base.id,
@@ -51,15 +66,8 @@ export function sanitizeRoster(input: unknown): RosterState {
     teamId: team.id,
     league: typeof raw.league === 'string' && team.leagues.includes(raw.league) ? raw.league : base.league,
     favoured: typeof raw.favoured === 'string' && team.favouredOptions.includes(raw.favoured) ? raw.favoured : base.favoured,
-    players: Array.isArray(raw.players) ? raw.players.slice(0, 32).map((player) => ({
-      id: typeof player.id === 'string' ? player.id : uid('player'),
-      positionId: typeof player.positionId === 'string' ? player.positionId : '',
-      name: typeof player.name === 'string' ? player.name.slice(0, 80) : '',
-      skills: Array.isArray(player.skills) ? player.skills.slice(0, 4).flatMap((added) => {
-        if (!added || typeof added.skillId !== 'string') return [];
-        return [{ skillId: added.skillId, type: added.type === 'secondary' ? 'secondary' as const : 'primary' as const }];
-      }) : [],
-    })) : [],
+    captainId,
+    players,
     stars: Array.isArray(raw.stars) ? raw.stars.slice(0, 4).flatMap((hire) => {
       if (!hire || typeof hire.starId !== 'string') return [];
       return [{ id: typeof hire.id === 'string' ? hire.id : uid('star'), starId: hire.starId }];

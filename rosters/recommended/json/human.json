@@ -6,6 +6,7 @@
   "teamId": "human",
   "league": "Old World Classic",
   "favoured": "",
+  "captainId": "recommended-human-02",
   "players": [
     {
       "id": "recommended-human-01",
@@ -21,7 +22,7 @@
     {
       "id": "recommended-human-02",
       "positionId": "human-4",
-      "name": "Team Captain — Pro for free",
+      "name": "",
       "skills": [
         {
           "skillId": "mighty-blow",

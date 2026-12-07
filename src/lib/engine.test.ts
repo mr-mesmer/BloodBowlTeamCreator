@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { catalog, getStar, getTeam } from './catalog';
-import { calculateRoster, isStarEligible, playerAdvancementCost } from './engine';
+import { canBeTeamCaptain, catalog, getStar, getTeam, hasTeamCaptain } from './catalog';
+import { calculateRoster, isStarEligible, isTeamCaptain, playerAdvancementCost } from './engine';
+import { rosterToText } from './export';
 import { RULE_PACK, starSurcharge } from './rules';
-import { createPlayer, createRoster } from './state';
+import { createPlayer, createRoster, sanitizeRoster } from './state';
 import type { RosterState } from './types';
 
 function withPlayers(teamId: string, positionName: string, count: number): RosterState {
@@ -243,5 +244,118 @@ describe('budgets and positional validation', () => {
       roster.players.push(createPlayer(team.positions.find((position) => position.name === name)!.id));
     }
     expect(errorIds(roster)).toContain('big-guys');
+  });
+});
+
+describe('team captain', () => {
+  it('is enabled only for Human and Orc teams and excludes Big Guys', () => {
+    const captainTeams = catalog.teams.filter((team) => hasTeamCaptain(team)).map((team) => team.id).sort();
+    expect(captainTeams).toEqual(['human', 'orc']);
+
+    const human = getTeam('human');
+    expect(canBeTeamCaptain(human, human.positions.find((p) => p.name === 'Human Blitzer')!)).toBe(true);
+    expect(canBeTeamCaptain(human, human.positions.find((p) => p.name === 'Halfling Hopeful')!)).toBe(true);
+    expect(canBeTeamCaptain(human, human.positions.find((p) => p.name === 'Ogre')!)).toBe(false);
+
+    const orc = getTeam('orc');
+    expect(canBeTeamCaptain(orc, orc.positions.find((p) => p.name === 'Big Un Blocker')!)).toBe(true);
+    expect(canBeTeamCaptain(orc, orc.positions.find((p) => p.name === 'Goblin Lineman')!)).toBe(true);
+    expect(canBeTeamCaptain(orc, orc.positions.find((p) => p.name === 'Troll')!)).toBe(false);
+  });
+
+  it.each([
+    ['human', 'Human Blitzer', 'Human Lineman', 'mighty-blow'],
+    ['orc', 'Big Un Blocker', 'Orc Lineman', 'tackle'],
+  ] as const)('grants free Pro for %s without costing budgets, Secondary, or stack slots', (teamId, captainPos, fillerPos, secondSkill) => {
+    const roster = withPlayers(teamId, fillerPos, 10);
+    const team = getTeam(teamId);
+    const captain = createPlayer(team.positions.find((p) => p.name === captainPos)!.id);
+    captain.skills = [{ skillId: 'guard', type: 'primary' }, { skillId: secondSkill, type: 'primary' }];
+    roster.players.unshift(captain);
+    const before = calculateRoster(roster);
+
+    roster.captainId = captain.id;
+    const after = calculateRoster(roster);
+
+    expect(isTeamCaptain(roster, team, captain)).toBe(true);
+    expect(after.valid).toBe(true);
+    expect(after.teamCost).toBe(before.teamCost);
+    expect(after.skillCost).toBe(before.skillCost);
+    expect(after.advancementCost).toBe(before.advancementCost);
+    expect(after.secondaryCount).toBe(0);
+    expect(after.stackCount).toBe(1);
+  });
+
+  it('does not trigger the Tier 1-4 star player stack restriction via free Pro', () => {
+    const roster = withPlayers('human', 'Human Lineman', 10);
+    roster.captainId = roster.players[0].id;
+    roster.players[0].skills = [{ skillId: 'block', type: 'primary' }];
+    roster.stars = [{ id: 'hire-1', starId: getStar('akhorne-the-squirrel')!.id }];
+    const calc = calculateRoster(roster);
+    expect(calc.stackCount).toBe(0);
+    expect(calc.errors).toEqual([]);
+    expect(calc.valid).toBe(true);
+  });
+
+  it('rejects buying duplicate Pro on the Team Captain', () => {
+    const roster = withPlayers('orc', 'Orc Lineman', 11);
+    const captain = roster.players[0];
+    roster.captainId = captain.id;
+    captain.skills = [{ skillId: 'pro', type: 'primary' }];
+    const calc = calculateRoster(roster);
+    expect(calc.errors.map((e) => e.id)).toContain(`skill-duplicate-${captain.id}-pro`);
+    expect(calc.errors.find((e) => e.id === `skill-duplicate-${captain.id}-pro`)?.text).toContain('Team Captain');
+  });
+
+  it.each([
+    ['human', 'Ogre', 'Human Lineman'],
+    ['orc', 'Troll', 'Orc Lineman'],
+  ] as const)('rejects nominating %s %s (Big Guy) as Team Captain', (teamId, bigGuyName, fillerPos) => {
+    const roster = withPlayers(teamId, fillerPos, 10);
+    const bigGuy = createPlayer(getTeam(teamId).positions.find((p) => p.name === bigGuyName)!.id);
+    roster.players.push(bigGuy);
+    roster.captainId = bigGuy.id;
+    expect(errorIds(roster)).toContain('captain-big-guy');
+    expect(isTeamCaptain(roster, getTeam(teamId), bigGuy)).toBe(false);
+  });
+
+  it('rejects missing player or Star Player as Team Captain and non-captain teams', () => {
+    const human = withPlayers('human', 'Human Lineman', 10);
+    human.stars = [{ id: 'hire-star', starId: 'akhorne-the-squirrel' }];
+    human.captainId = 'hire-star';
+    expect(errorIds(human)).toContain('captain-missing');
+
+    human.captainId = 'non-existent';
+    expect(errorIds(human)).toContain('captain-missing');
+
+    const amazon = withPlayers('amazon', getTeam('amazon').positions[0].name, 11);
+    amazon.captainId = amazon.players[0].id;
+    expect(errorIds(amazon)).toContain('captain-access');
+  });
+
+  it('sanitizes captainId safely on load and exports captain to text', () => {
+    const human = withPlayers('human', 'Human Lineman', 10);
+    const ogre = createPlayer(getTeam('human').positions.find((p) => p.name === 'Ogre')!.id);
+    human.players.push(ogre);
+
+    const legacy = { ...human } as Record<string, unknown>;
+    delete legacy.captainId;
+    expect(sanitizeRoster(legacy).captainId).toBeNull();
+
+    human.captainId = ogre.id;
+    expect(sanitizeRoster(human).captainId).toBeNull();
+
+    human.captainId = human.players[0].id;
+    human.players[0].name = 'Griff Jr';
+    expect(sanitizeRoster(human).captainId).toBe(human.players[0].id);
+
+    const text = rosterToText(human);
+    expect(text).toContain('Team Captain: #1 Griff Jr · Human Lineman (Pro, free)');
+    expect(text).toContain('1. Griff Jr · Human Lineman [Team Captain] · 50k');
+    expect(text).toContain('Pro (Team Captain, free)');
+
+    const amazon = withPlayers('amazon', getTeam('amazon').positions[0].name, 11);
+    amazon.captainId = amazon.players[0].id;
+    expect(sanitizeRoster(amazon).captainId).toBeNull();
   });
 });

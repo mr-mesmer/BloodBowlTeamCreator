@@ -56,9 +56,10 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
 .card-header { min-height: 66px; padding: 16px 18px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
 .card-header h2 { font-size: 17px; letter-spacing: -.02em; }
-.count-badge { display: inline-flex; align-items: center; margin-left: 6px; padding: 3px 6px; vertical-align: 2px; border-radius: 5px; background: #f0f1ee; color: var(--muted); font-size: 9px; font-weight: 800; }
+.count-badge { display: inline-flex; align-items: center; gap: 3px; margin-left: 6px; padding: 3px 6px; vertical-align: 2px; border-radius: 5px; background: #f0f1ee; color: var(--muted); font-size: 9px; font-weight: 800; }
 .count-badge.ok { background: var(--accent-soft); color: var(--accent); }
-.count-badge.star { background: var(--gold-soft); color: var(--gold); }
+.count-badge.star, .count-badge.captain { background: var(--gold-soft); color: var(--gold); }
+.roster-subtitle { margin-top: 4px; color: var(--muted); font-size: 9.5px; line-height: 1.35; }
 .rotate { transform: rotate(180deg); }
 .eyebrow { margin-bottom: 5px; color: var(--muted); font-size: 8px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
 
@@ -93,7 +94,7 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 .team-select { width: 100%; padding: 2px 0; border: 0; outline: 0; background: transparent; color: var(--ink); font-size: 18px; font-weight: 800; letter-spacing: -.02em; text-overflow: ellipsis; }
 .team-select option, .team-select optgroup { background: white; color: var(--ink); font-size: 12px; }
 .setup-fields { padding: 16px 18px; display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 12px; align-items: end; }
-.setup-fields:has(.field:nth-child(4)) { grid-template-columns: 1.1fr .8fr 1fr .7fr; }
+.setup-fields:has(.field:nth-child(4)) { grid-template-columns: 1fr .8fr .95fr .95fr; }
 .field { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
 .field > span { color: var(--muted); font-size: 9px; font-weight: 700; }
 .field input, .field select { width: 100%; height: 37px; padding: 0 10px; border: 1px solid var(--line-dark); border-radius: 7px; background: white; font-size: 11px; }
@@ -170,10 +171,20 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 .skill-pill { display: inline-flex; align-items: center; gap: 3px; padding: 2px 4px; border-radius: 4px; font-size: 7px; font-weight: 750; }
 .skill-pill.primary { background: var(--accent-soft); color: var(--accent-dark); }
 .skill-pill.secondary { background: var(--orange-soft); color: #8d5f49; }
+.skill-pill.captain { background: var(--gold-soft); color: #7e6231; border: 1px solid #e7d9ba; }
 .skill-pill i { font-size: 6px; font-style: normal; opacity: .7; }
-.skill-add-button { display: inline-flex; align-items: center; gap: 4px; padding: 4px 0 0; color: var(--accent); font-size: 8px; font-weight: 750; }
+.skill-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding-top: 4px; }
+.skill-add-button { display: inline-flex; align-items: center; gap: 4px; padding: 0; color: var(--accent); font-size: 8px; font-weight: 750; }
 .skill-add-button:hover { color: var(--orange); }
 .skill-add-button span { color: var(--orange); }
+.captain-toggle-button { display: inline-flex; align-items: center; gap: 3px; padding: 0; color: var(--muted); font-size: 8px; font-weight: 750; transition: color .15s; }
+.captain-toggle-button:hover:not(:disabled) { color: var(--gold); }
+.captain-toggle-button.active { color: #856834; }
+.captain-toggle-button:disabled { opacity: .35; }
+.captain-row { background: #fcfaf4; }
+.roster-table tbody tr.captain-row:hover { background: #f9f5ea; }
+.captain-row td:first-child { box-shadow: inset 3px 0 0 var(--gold); }
+.captain-alert { margin-bottom: 10px; align-items: center; }
 .cost-cell { text-align: right; font-weight: 800; white-space: nowrap; }
 .star-row { background: #fdfbf6; }
 .star-player-name { display: flex; align-items: center; gap: 4px; color: var(--gold); font-size: 10px; font-weight: 800; }
