@@ -61,6 +61,8 @@ export function getInducements(team: Team): Inducement[] {
   if (team.id === 'nurgle') items.push({ id: 'plague', name: 'Plague Doctor', cost: 100, max: 1 });
   if (team.id === 'ogre' || team.id === 'snotling') items.push({ id: 'riotous', name: 'Riotous Rookies', cost: 150, max: 1 });
   items.push({ id: 'mascot', name: 'Team Mascot', cost: 25, max: 1 });
+  // Designer’s Commentary, November 2026: Prayers to Nuffle cost 25k (was 10k).
+  items.push({ id: 'prayers', name: 'Prayers to Nuffle', cost: 25, max: 3 });
   if (team.apothecary) items.push({ id: 'wandering', name: 'Wandering Apothecaries', cost: 100, max: 2 });
   items.push(
     { id: 'weather', name: 'Weather Mage', cost: 25, max: 1 },

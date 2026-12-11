@@ -197,6 +197,67 @@ for group, names in [('veteran', VETERANS), ('legend', LEGENDS), ('prospect', PR
             'source': raw.get('source'),
         })
 
+# Designer’s Commentary, November 2026 errata (applied on top of the source
+# catalogue so regeneration keeps them; most entries are idempotent because
+# the source already carries some of them).
+# https://assets.warhammer-community.com/eng_09-12_blood_bowl_faq_errata_designers_commentary_nov26-98nwzpmdtj-rdvqbkuvbg.pdf
+def _position(team_id: str, name: str) -> dict:
+    return next(p for t in teams if t['id'] == team_id for p in t['positions'] if p['name'] == name)
+
+
+def _add_skill(position: dict, skill: str) -> None:
+    if skill not in position['skills']:
+        position['skills'].append(skill)
+        position['skills'].sort()
+
+
+def _add_category(position: dict, key: str, category: str) -> None:
+    if category not in position[key]:
+        position[key].append(category)
+        position[key].sort()
+
+
+def _remove_category(position: dict, key: str, category: str) -> None:
+    if category in position[key]:
+        position[key].remove(category)
+
+
+catcher = _position('bretonnian', 'Bretonnian Knight Catcher')
+catcher['cost'] = 90
+_add_skill(catcher, 'Hit and Run')
+
+grail = _position('bretonnian', 'Grail Knight')
+grail['cost'] = 100
+grail['stats']['ST'] = '4'
+
+deathroller = _position('dwarf', 'Deathroller')
+deathroller['cost'] = 120
+_add_category(deathroller, 'secondary', 'A')
+
+_add_category(_position('dwarf', 'Dwarf Runner'), 'secondary', 'A')
+
+big_un = _position('orc', 'Big Un Blocker')
+_remove_category(big_un, 'primary', 'G')
+_add_category(big_un, 'secondary', 'G')
+
+renegade_ogre = _position('chaos-renegades', 'Ogre')
+renegade_ogre['skills'] = ['Loner (3+)' if s == 'Loner (4+)' else s for s in renegade_ogre['skills']]
+_add_skill(renegade_ogre, 'Mighty Blow')
+
+for team_id in ('human', 'imperial-nobility', 'old-world-alliance'):
+    _remove_category(_position(team_id, 'Ogre'), 'secondary', 'M')
+
+_position('old-world-alliance', 'Halfling Hopeful')['max'] = 3
+_add_skill(_position('old-world-alliance', 'Altern Forest Treeman'), 'Loner (4+)')
+_position('orc', 'Goblin Lineman')['stats']['PA'] = '4+'
+
+# The source catalogue duplicates Dribl’s profile for both members; the two
+# Skinks are distinct players (Drull is the Stab specialist).
+dribl_and_drull = next(s for s in stars if s['id'] == 'dribl-and-drull')
+dribl_and_drull['members'][0]['name'] = 'Dribl'
+dribl_and_drull['members'][1]['name'] = 'Drull'
+dribl_and_drull['members'][1]['skills'] = ['Dodge', 'Loner (4+)', 'Sidestep', 'Stab', 'Stunty']
+
 catalog = {
     'edition': 'BB2025',
     'teams': sorted(teams, key=lambda t: (t['tier'], t['name'])),

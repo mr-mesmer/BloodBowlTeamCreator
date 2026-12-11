@@ -79,15 +79,22 @@
     },
     {
       "teamId": "orc",
-      "title": "Два Block Big Un, два Guard и капитан",
+      "title": "Block-капитан Big Un, второй с Guard, блицер с Tackle",
       "league": "Badlands Brawl",
       "favoured": "",
       "groups": [
         {
           "positionId": "orc-4",
-          "count": 2,
+          "count": 1,
           "skills": [
             "block"
+          ]
+        },
+        {
+          "positionId": "orc-4",
+          "count": 1,
+          "skills": [
+            "guard"
           ]
         },
         {
@@ -101,15 +108,13 @@
           "positionId": "orc-3",
           "count": 1,
           "skills": [
-            "guard"
+            "tackle"
           ]
         },
         {
           "positionId": "orc-3",
           "count": 1,
-          "skills": [
-            "tackle"
-          ]
+          "skills": []
         },
         {
           "positionId": "orc-2",
@@ -146,10 +151,10 @@
       "captain": 1,
       "reference": "https://github.com/asantolaria/bloodbowl-my-rosters/blob/0fde8fb5c58bb1584fcf006e5149f99252bde1e4/rosters/eurobowl-2026/eurobowl-26-orcos-tier1.md",
       "analysis": {
-        "priority": "Дать Block обоим Big Un, сохранить Troll и оба Blitzers, а недостаток подвижности компенсировать правильными поддержками и Tackle. Goblin нужен как аварийный забивающий и цель Throw Team-mate.",
-        "plan": "Капитан — первый Big Un с Block: бесплатный Pro помогает его частым блокам с базовым Mighty Blow. Troll и один Blitzer получают Guard; второй Blitzer с Tackle охотится за Dodge. Игра — контролируемое продвижение клетки, а не погони по ширине. Thrower с Leader даёт третий реролл при двух купленных. Запасной орк и аптекарь сохраняют численность.",
-        "tradeoff": "Второй Thrower заменён обычным орком. Azzik и Neproxy забирают 70k Team Budget и дают 40k Skill Gold: это осознанная замена лишнего денежного запаса дополнительными навыками. У команды не четыре Blitzers и не четыре Big Un — использованы именно лимиты BB2025.",
-        "comparison": "От образца взяты Block на Big Un, Guard на Troll и Leader. Добавлен Guard блитцеру и явно назначен капитан; один Thrower заменён Lineman."
+        "priority": "После errata ноября 2026 Big Un потеряли General в Primary, поэтому Block остаётся капитану, а второй Big Un берёт дешёвый Guard. Сохранить Troll, оба Blitzers и Tackle против Dodge. Goblin нужен как аварийный забивающий и цель Throw Team-mate.",
+        "plan": "Капитан — первый Big Un с Block: сейчас это 50k Secondary, бесплатный Pro помогает его частым блокам с базовым Mighty Blow. Второй Big Un и Troll получают Guard по Primary; Blitzer с Tackle охотится за Dodge. Игра — контролируемое продвижение клетки, а не погони по ширине. Thrower с Leader даёт третий реролл при двух купленных. Запасной орк и аптекарь сохраняют численность.",
+        "tradeoff": "Второй Thrower заменён обычным орком. Azzik и Neproxy забирают 70k Team Budget и дают 40k Skill Gold: это осознанная замена лишнего денежного запаса дополнительными навыками. Удорожание Block у Big Un (errata ноября 2026) вынуждает выбрать: Guard блитцера снят, второй Big Un получает вместо Block Primary Guard. У команды не четыре Blitzers и не четыре Big Un — использованы именно лимиты BB2025.",
+        "comparison": "От образца взяты Block на Big Un, Guard на Troll, Tackle на блицере и Leader. Добавлен Guard второму Big Un и явно назначен капитан; один Thrower заменён Lineman."
       }
     },
     {
@@ -1901,9 +1906,7 @@
         "cheerleaders": 0,
         "fans": 0
       },
-      "inducements": {
-        "kegs": 1
-      },
+      "inducements": {},
       "sponsors": [],
       "coaches": [
         "azzik",
@@ -1912,10 +1915,10 @@
       "captain": null,
       "reference": "https://github.com/asantolaria/bloodbowl-my-rosters/blob/0fde8fb5c58bb1584fcf006e5149f99252bde1e4/rosters/eurobowl-2026/eurobowl-26-bretonia-tier6.md",
       "analysis": {
-        "priority": "Воспользоваться тем, что Squires уже имеют Wrestle: не покупать им массово Block. Оба Catchers должны стать устойчивыми носителями, Grail Knights — давать поддержки и хотя бы одну качественную ударную роль.",
-        "plan": "Оба Catchers с Block/Dodge — основные носители и финишеры. Grail с Guard/Mighty Blow и базовыми Block/Dauntless даёт ударную угрозу; второй Grail с Guard поддерживает. Thrower с Leader обеспечивает третий реролл. Squire с Tackle и базовым Wrestle — отборщик против Block/Dodge, Kick Squire помогает растянуть соперника. Keg и аптекарь помогают возвращать численность.",
-        "tradeoff": "Использован весь лимит трёх Primary-стаков: один Grail и два Catchers. Два купленных реролла плюс Leader, а не четыре условно гарантированных. Второй Thrower без прокачки страхует мяч и передачи; 13 игроков и Keg выбраны вместо лишнего дорогого навыка линейному.",
-        "comparison": "Сохранены все шесть Knights и два Block/Dodge Catchers. Сняты второстепенные улучшения Squires/Throwers и третий купленный реролл; добавлены Leader, Keg, Tackle/Kick и ударный стак Grail."
+        "priority": "Воспользоваться тем, что Squires уже имеют Wrestle: не покупать им массово Block. Оба Catchers должны стать устойчивыми носителями, Grail Knights — давать поддержки и хотя бы одну качественную ударную роль; по errata ноября 2026 Grail стал ST4.",
+        "plan": "Оба Catchers с Block/Dodge — основные носители и финишеры. Grail с Guard/Mighty Blow и базовыми Block/Dauntless даёт ударную угрозу; второй Grail с Guard поддерживает. Thrower с Leader обеспечивает третий реролл. Squire с Tackle и базовым Wrestle — отборщик против Block/Dodge, Kick Squire помогает растянуть соперника. Аптекарь помогает возвращать численность.",
+        "tradeoff": "Использован весь лимит трёх Primary-стаков: один Grail и два Catchers. Два купленных реролла плюс Leader, а не четыре условно гарантированных. Второй Thrower без прокачки страхует мяч и передачи; errata ноября 2026 подняла Catcher и Grail на 5k каждый, поэтому Keg снят, чтобы сохранить 13 игроков и аптекаря в Team Budget.",
+        "comparison": "Сохранены все шесть Knights и два Block/Dodge Catchers. Сняты второстепенные улучшения Squires/Throwers и третий купленный реролл; добавлены Leader, Tackle/Kick и ударный стак Grail. Keg потерян после errata-удорожания игроков."
       }
     },
     {

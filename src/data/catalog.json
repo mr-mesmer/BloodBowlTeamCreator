@@ -454,12 +454,12 @@
             "Unsteady"
           ],
           "primary": [
-            "G",
             "S"
           ],
           "secondary": [
             "A",
-            "D"
+            "D",
+            "G"
           ],
           "bigGuy": false
         },
@@ -3405,7 +3405,7 @@
           "name": "Deathroller",
           "role": "Big Guy, Dwarf, Special",
           "max": 1,
-          "cost": 170,
+          "cost": 120,
           "stats": {
             "MA": "5",
             "ST": "7",
@@ -3428,6 +3428,7 @@
             "S"
           ],
           "secondary": [
+            "A",
             "G"
           ],
           "bigGuy": false
@@ -4191,7 +4192,7 @@
           "name": "Bretonnian Knight Catcher",
           "role": "Catcher, Human",
           "max": 2,
-          "cost": 85,
+          "cost": 90,
           "stats": {
             "MA": "7",
             "ST": "3",
@@ -4202,6 +4203,7 @@
           "skills": [
             "Catch",
             "Dauntless",
+            "Hit and Run",
             "Nerves of Steel"
           ],
           "primary": [
@@ -4246,10 +4248,10 @@
           "name": "Grail Knight",
           "role": "Blitzer, Human",
           "max": 2,
-          "cost": 95,
+          "cost": 100,
           "stats": {
             "MA": "7",
-            "ST": "3",
+            "ST": "4",
             "AG": "3+",
             "PA": "4+",
             "AV": "10+"
@@ -6030,7 +6032,7 @@
       ],
       "members": [
         {
-          "name": "Dribl and Drull",
+          "name": "Dribl",
           "role": "Skink, Special",
           "stats": {
             "MA": "8",
@@ -6053,7 +6055,7 @@
           ]
         },
         {
-          "name": "Dribl and Drull",
+          "name": "Drull",
           "role": "Skink, Special",
           "stats": {
             "MA": "8",
@@ -6063,12 +6065,10 @@
             "AV": "8+"
           },
           "skills": [
-            "Dirty Player",
             "Dodge",
             "Loner (4+)",
-            "Quick Foul",
             "Sidestep",
-            "Sneaky Git",
+            "Stab",
             "Stunty"
           ],
           "specialRules": [

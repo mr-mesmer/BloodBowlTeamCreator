@@ -1,7 +1,7 @@
 {
   "version": 1,
   "id": "recommended-orc",
-  "name": "Orc — Два Block Big Un, два Guard и капитан",
+  "name": "Orc — Block-капитан Big Un, второй с Guard, блицер с Tackle",
   "coach": "",
   "teamId": "orc",
   "league": "Badlands Brawl",
@@ -15,7 +15,7 @@
       "skills": [
         {
           "skillId": "block",
-          "type": "primary"
+          "type": "secondary"
         }
       ]
     },
@@ -25,7 +25,7 @@
       "name": "",
       "skills": [
         {
-          "skillId": "block",
+          "skillId": "guard",
           "type": "primary"
         }
       ]
@@ -47,7 +47,7 @@
       "name": "",
       "skills": [
         {
-          "skillId": "guard",
+          "skillId": "tackle",
           "type": "primary"
         }
       ]
@@ -56,12 +56,7 @@
       "id": "recommended-orc-05",
       "positionId": "orc-3",
       "name": "",
-      "skills": [
-        {
-          "skillId": "tackle",
-          "type": "primary"
-        }
-      ]
+      "skills": []
     },
     {
       "id": "recommended-orc-06",

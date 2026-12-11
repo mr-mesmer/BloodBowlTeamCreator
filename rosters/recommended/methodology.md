@@ -2,6 +2,8 @@
 
 **Дата анализа: 1 ноября 2026. Пак: правила из вашего сообщения + текущий билдер. Все суммы в тысячах золота: 30k = 30 000.**
 
+**Обновлено 11 декабря 2026:** внесён [Designer's Commentary November 2026](https://assets.warhammer-community.com/eng_09-12_blood_bowl_faq_errata_designers_commentary_nov26-98nwzpmdtj-rdvqbkuvbg.pdf) (errata + FAQ). Затронутые каталогом и правилами пункты: Bretonnian Knight Catcher 90k и Hit and Run, Grail Knight ST4 и 100k, Deathroller 120k и Secondary Agility, Orc Big Un Blocker без General в Primary, Prayers to Nuffle 25k, а также требование Trait Throw/Kick Team-mate для Bullseye и Strong Arm. Составы Bretonnian и Orc пересобраны под новые цены; остальные ростеры сверены и остаются валидными.
+
 Это по **одному конкретному рекомендуемому ростеру** на каждую из 32 команд, а не набор взаимоисключающих вариантов. Для каждой команды ниже есть состав с номерами, навыки конкретных игроков, рероллы, стаф, поощрения, контракты, обе бухгалтерии и результат проверки. [Все JSON в формате `RosterState`](../rosters/recommended/json/) и [машинный протокол проверки](../rosters/recommended/validation.json) прилагаются.
 
 **[Перейти к сводке и составам команд ↓](#summary)** · [Сводка CSV](../rosters/recommended/summary.csv)

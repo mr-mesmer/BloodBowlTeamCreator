@@ -6,7 +6,7 @@
 
 **[32 рекомендуемых ростера под пользовательский пак](docs/tournament-rosters.md)** — по одному на каждую команду, с составом, нумерацией игроков, навыками, контрактами, обоими бюджетами, тактическими пояснениями и источниками BB2025. [Сводка CSV](rosters/recommended/summary.csv), [32 JSON в формате экспорта](rosters/recommended/json/) и [независимый протокол проверки](rosters/recommended/validation.json).
 
-Подборка от 01.11.2026 использует Snotlings в тире 3 и **не начисляет неуказанные Flowing Funds**. Авторский исходник — `rosters/recommended/choices.json`. JSON соответствуют текущей структуре `RosterState` v1, но кнопки их импорта в интерфейсе пока нет.
+Подборка от 01.11.2026 использует Snotlings в тире 3 и **не начисляет неуказанные Flowing Funds**. 11.12.2026 каталог и правила обновлены по Designer's Commentary November 2026 (errata), составы Bretonnian и Orc пересобраны. Авторский исходник — `rosters/recommended/choices.json`. JSON соответствуют текущей структуре `RosterState` v1, но кнопки их импорта в интерфейсе пока нет.
 
 ```bash
 python3 scripts/build_recommended_rosters.py --check  # проверить составы и актуальность файлов
