@@ -102,6 +102,8 @@ def inducements(team: dict[str, Any]) -> dict[str, dict[str, Any]]:
         'bribes': {'name': 'Bribes', 'cost': 50 if bribery else 100, 'max': 6 if bribery else 3},
         'chef': {'name': 'Halfling Master Chef', 'cost': 100 if team['id'] == 'halfling' else 300, 'max': 1},
         'mascot': {'name': 'Team Mascot', 'cost': 25, 'max': 1},
+        # Designer’s Commentary, November 2026: Prayers to Nuffle cost 25k.
+        'prayers': {'name': 'Prayers to Nuffle', 'cost': 25, 'max': 3},
         'weather': {'name': 'Weather Mage', 'cost': 25, 'max': 1},
         'referee': {'name': 'Biased Referee: Dodgy League Rep', 'cost': 80 if bribery else 120, 'max': 1},
     }
@@ -248,9 +250,12 @@ def validate(roster: dict[str, Any], team: dict[str, Any], skills: dict[str, Any
         # Relevant BB2025 exclusions; no stat increases/traits can be purchased.
         require(not ('frenzy' in used and used & {'grab', 'hitandrun', 'multipleblock'}), 'Несовместимые навыки Frenzy')
         require(not {'leap', 'pogo'} <= used, 'Несовместимые Leap/Pogo')
-        for restricted, prerequisite in [('bullseye', 'throwteammate'), ('strongarm', 'throwteammate'),
-                                         ('lethalflight', 'rightstuff'), ('saboteur', 'secretweapon')]:
-            require(restricted not in used or prerequisite in used, f'{restricted}: отсутствует обязательный Trait')
+        # Designer’s Commentary, November 2026: Bullseye/Strong Arm also accept
+        # the Kick Team-mate Trait.
+        for restricted, prerequisites in [('bullseye', {'throwteammate', 'kickteammate'}),
+                                          ('strongarm', {'throwteammate', 'kickteammate'}),
+                                          ('lethalflight', {'rightstuff'}), ('saboteur', {'secretweapon'})]:
+            require(restricted not in used or bool(used & prerequisites), f'{restricted}: отсутствует обязательный Trait')
         advancement_cost += player_cost(player, skills)
     for id_, count in counts.items():
         require(count <= positions[id_]['max'], f"{positions[id_]['name']}: превышен лимит")

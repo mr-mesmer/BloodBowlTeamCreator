@@ -2,6 +2,8 @@
 
 **Дата анализа: 1 ноября 2026. Пак: правила из вашего сообщения + текущий билдер. Все суммы в тысячах золота: 30k = 30 000.**
 
+**Обновлено 11 декабря 2026:** внесён [Designer's Commentary November 2026](https://assets.warhammer-community.com/eng_09-12_blood_bowl_faq_errata_designers_commentary_nov26-98nwzpmdtj-rdvqbkuvbg.pdf) (errata + FAQ). Затронутые каталогом и правилами пункты: Bretonnian Knight Catcher 90k и Hit and Run, Grail Knight ST4 и 100k, Deathroller 120k и Secondary Agility, Orc Big Un Blocker без General в Primary, Prayers to Nuffle 25k, а также требование Trait Throw/Kick Team-mate для Bullseye и Strong Arm. Составы Bretonnian и Orc пересобраны под новые цены; остальные ростеры сверены и остаются валидными.
+
 Это по **одному конкретному рекомендуемому ростеру** на каждую из 32 команд, а не набор взаимоисключающих вариантов. Для каждой команды ниже есть состав с номерами, навыки конкретных игроков, рероллы, стаф, поощрения, контракты, обе бухгалтерии и результат проверки. [Все JSON в формате `RosterState`](../rosters/recommended/json/) и [машинный протокол проверки](../rosters/recommended/validation.json) прилагаются.
 
 **[Перейти к сводке и составам команд ↓](#summary)** · [Сводка CSV](../rosters/recommended/summary.csv)
@@ -71,7 +73,7 @@ JSON совместимы со структурой экспорта билде�
 | Команда | Тир | Игроки | Куплено RR | Leader | Apothecary | Звезда | Team Budget | Skill Gold | S / стаки |
 |---|---:|---:|---:|---:|---:|---|---:|---:|---:|
 | [Old World Alliance](#old-world-alliance) | 2 | 12 | 2 | 1 | 1 | — | 1055/1055k | 140/170k | 0 / 0 |
-| [Orc](#orc) | 1 | 12 | 2 | 1 | 1 | — | 1010/1010k | 160/160k | 0 / 0 |
+| [Orc](#orc) | 1 | 12 | 2 | 1 | 1 | — | 1010/1010k | 150/160k | 1 / 0 |
 | [Wood Elf](#wood-elf) | 1 | 11 | 2 | 1 | 1 | — | 1065/1070k | 130/130k | 0 / 0 |
 | [Amazon](#amazon) | 1 | 12 | 2 | 1 | 1 | — | 1000/1005k | 170/170k | 0 / 1 |
 | [Skaven](#skaven) | 2 | 12 | 2 | 1 | 1 | — | 1030/1030k | 180/180k | 0 / 0 |
@@ -95,7 +97,7 @@ JSON совместимы со структурой экспорта билде�
 | [Imperial Nobility](#imperial-nobility) | 5 | 12 | 2 | 1 | 1 | — | 1110/1115k | 250/250k | 1 / 1 |
 | [Slann](#slann) | 5 | 12 | 3 | 0 | 1 | — | 1130/1130k | 240/240k | 1 / 1 |
 | [Black Orc](#black-orc) | 6 | 12 | 3 | 0 | 1 | — | 1160/1160k | 260/260k | 0 / 1 |
-| [Bretonnian](#bretonnian) | 6 | 13 | 2 | 1 | 1 | — | 1090/1090k | 300/300k | 0 / 3 |
+| [Bretonnian](#bretonnian) | 6 | 13 | 2 | 1 | 1 | — | 1060/1090k | 300/300k | 0 / 3 |
 | [Chaos Renegades](#chaos-renegades) | 6 | 13 | 2 | 1 | 1 | — | 1135/1135k | 280/280k | 2 / 1 |
 | [Gnome](#gnome) | 6 | 15 | 4 | 0 | 1 | — | 1080/1085k | 310/310k | 2 / 0 |
 | [Goblin](#goblin) | 6 | 14 | 2 | 0 | 0 | Ripper Bolgrot | 1135/1135k | 240/280k | 3 / 0 |
@@ -164,9 +166,9 @@ Leader даёт ещё одну переброску на половину пр�
 <a id="orc"></a>
 ## 2. Orc — тир 1
 
-**Два Block Big Un, два Guard и капитан**
+**Block-капитан Big Un, второй с Guard, блицер с Tackle**
 
-**Что важно.** Дать Block обоим Big Un, сохранить Troll и оба Blitzers, а недостаток подвижности компенсировать правильными поддержками и Tackle. Goblin нужен как аварийный забивающий и цель Throw Team-mate.
+**Что важно.** После errata ноября 2026 Big Un потеряли General в Primary, поэтому Block остаётся капитану, а второй Big Un берёт дешёвый Guard. Сохранить Troll, оба Blitzers и Tackle против Dodge. Goblin нужен как аварийный забивающий и цель Throw Team-mate.
 
 **Лига:** Badlands Brawl.
 
@@ -174,10 +176,11 @@ Leader даёт ещё одну переброску на половину пр�
 
 | № | Позиция | Кол-во | Цена одного | Team Budget | Добавленные навыки одному | Skill Gold за строку |
 |---|---|---:|---:|---:|---|---:|
-| 1–2 (капитан №1) | Big Un Blocker | 2 | 95k | 190k | Block (P, E; 30k) | 60k |
+| 1 (капитан №1) | Big Un Blocker | 1 | 95k | 95k | Block (S, E; 50k) | 50k |
+| 2 | Big Un Blocker | 1 | 95k | 95k | Guard (P, E; 30k) | 30k |
 | 3 | Troll | 1 | 115k | 115k | Guard (P, E; 30k) | 30k |
-| 4 | Orc Blitzer | 1 | 85k | 85k | Guard (P, E; 30k) | 30k |
-| 5 | Orc Blitzer | 1 | 85k | 85k | Tackle (P; 20k) | 20k |
+| 4 | Orc Blitzer | 1 | 85k | 85k | Tackle (P; 20k) | 20k |
+| 5 | Orc Blitzer | 1 | 85k | 85k | — | 0k |
 | 6 | Orc Thrower | 1 | 75k | 75k | Leader (P; 20k) | 20k |
 | 7–11 | Orc Lineman | 5 | 50k | 250k | — | 0k |
 | 12 | Goblin Lineman | 1 | 40k | 40k | — | 0k |
@@ -205,15 +208,15 @@ Leader даёт ещё одну переброску на половину пр�
 
 **Расход Team Budget:** игроки 840 + звёзды 0 + рероллы/стаф 170 + поощрения 0 = **1010 / 1010k**. Остаток **0k**.
 
-**Расход Skill Gold:** навыки с Elite/стаками 160 + звёздный налог 0 = **160 / 160k**. Остаток **0k**.
+**Расход Skill Gold:** навыки с Elite/стаками 150 + звёздный налог 0 = **150 / 160k**. Остаток **10k**.
 
-**План игры.** Капитан — первый Big Un с Block: бесплатный Pro помогает его частым блокам с базовым Mighty Blow. Troll и один Blitzer получают Guard; второй Blitzer с Tackle охотится за Dodge. Игра — контролируемое продвижение клетки, а не погони по ширине. Thrower с Leader даёт третий реролл при двух купленных. Запасной орк и аптекарь сохраняют численность.
+**План игры.** Капитан — первый Big Un с Block: сейчас это 50k Secondary, бесплатный Pro помогает его частым блокам с базовым Mighty Blow. Второй Big Un и Troll получают Guard по Primary; Blitzer с Tackle охотится за Dodge. Игра — контролируемое продвижение клетки, а не погони по ширине. Thrower с Leader даёт третий реролл при двух купленных. Запасной орк и аптекарь сохраняют численность.
 
-**Цена выбора / слабое место.** Второй Thrower заменён обычным орком. Azzik и Neproxy забирают 70k Team Budget и дают 40k Skill Gold: это осознанная замена лишнего денежного запаса дополнительными навыками. У команды не четыре Blitzers и не четыре Big Un — использованы именно лимиты BB2025.
+**Цена выбора / слабое место.** Второй Thrower заменён обычным орком. Azzik и Neproxy забирают 70k Team Budget и дают 40k Skill Gold: это осознанная замена лишнего денежного запаса дополнительными навыками. Удорожание Block у Big Un (errata ноября 2026) вынуждает выбрать: Guard блитцера снят, второй Big Un получает вместо Block Primary Guard. У команды не четыре Blitzers и не четыре Big Un — использованы именно лимиты BB2025.
 
-**Сравнение с турнирным образцом.** От образца взяты Block на Big Un, Guard на Troll и Leader. Добавлен Guard блитцеру и явно назначен капитан; один Thrower заменён Lineman. [Опубликованный BB2025-образец](https://github.com/asantolaria/bloodbowl-my-rosters/blob/0fde8fb5c58bb1584fcf006e5149f99252bde1e4/rosters/eurobowl-2026/eurobowl-26-orcos-tier1.md). Это ссылка для сравнения, не готовая заявка под ваш пак.
+**Сравнение с турнирным образцом.** От образца взяты Block на Big Un, Guard на Troll, Tackle на блицере и Leader. Добавлен Guard второму Big Un и явно назначен капитан; один Thrower заменён Lineman. [Опубликованный BB2025-образец](https://github.com/asantolaria/bloodbowl-my-rosters/blob/0fde8fb5c58bb1584fcf006e5149f99252bde1e4/rosters/eurobowl-2026/eurobowl-26-orcos-tier1.md). Это ссылка для сравнения, не готовая заявка под ваш пак.
 
-**Проверка: PASS.** 12 постоянных игроков; Secondary 0/3; стаки 0/3. Позиционные лимиты, доступ навыков, оба бюджета и остальные проверки пройдены.
+**Проверка: PASS.** 12 постоянных игроков; Secondary 1/3; стаки 0/3. Позиционные лимиты, доступ навыков, оба бюджета и остальные проверки пройдены.
 
 [JSON этого ростера](../rosters/recommended/json/orc.json) · [к сводке](#summary)
 
@@ -1484,7 +1487,7 @@ Leader даёт ещё одну переброску на половину пр�
 
 **Два Blodge Catchers, ударный Grail и Wrestle-линия**
 
-**Что важно.** Воспользоваться тем, что Squires уже имеют Wrestle: не покупать им массово Block. Оба Catchers должны стать устойчивыми носителями, Grail Knights — давать поддержки и хотя бы одну качественную ударную роль.
+**Что важно.** Воспользоваться тем, что Squires уже имеют Wrestle: не покупать им массово Block. Оба Catchers должны стать устойчивыми носителями, Grail Knights — давать поддержки и хотя бы одну качественную ударную роль; по errata ноября 2026 Grail стал ST4.
 
 **Лига:** Old World Classic.
 
@@ -1492,16 +1495,16 @@ Leader даёт ещё одну переброску на половину пр�
 
 | № | Позиция | Кол-во | Цена одного | Team Budget | Добавленные навыки одному | Skill Gold за строку |
 |---|---|---:|---:|---:|---|---:|
-| 1 | Grail Knight | 1 | 95k | 95k | Guard (P, E; 30k) + Mighty Blow (P, E; 30k) + стак +10k | 70k |
-| 2 | Grail Knight | 1 | 95k | 95k | Guard (P, E; 30k) | 30k |
-| 3–4 | Bretonnian Knight Catcher | 2 | 85k | 170k | Block (P, E; 30k) + Dodge (P, E; 30k) + стак +10k | 140k |
+| 1 | Grail Knight | 1 | 100k | 100k | Guard (P, E; 30k) + Mighty Blow (P, E; 30k) + стак +10k | 70k |
+| 2 | Grail Knight | 1 | 100k | 100k | Guard (P, E; 30k) | 30k |
+| 3–4 | Bretonnian Knight Catcher | 2 | 90k | 180k | Block (P, E; 30k) + Dodge (P, E; 30k) + стак +10k | 140k |
 | 5 | Bretonnian Knight Thrower | 1 | 80k | 80k | Leader (P; 20k) | 20k |
 | 6 | Bretonnian Knight Thrower | 1 | 80k | 80k | — | 0k |
 | 7 | Bretonnian Squire | 1 | 50k | 50k | Tackle (P; 20k) | 20k |
 | 8 | Bretonnian Squire | 1 | 50k | 50k | Kick (P; 20k) | 20k |
 | 9–13 | Bretonnian Squire | 5 | 50k | 250k | — | 0k |
 
-**Игроки и звёзды:** 870k + 0k = 870k Team Budget.
+**Игроки и звёзды:** 890k + 0k = 890k Team Budget.
 
 **Рероллы:** 2 купленных × 60k = 120k.
 Leader даёт ещё одну переброску на половину при выполнении условий: **2 + 1 Leader**, не считая переменных Chef/Mascot.
@@ -1509,7 +1512,7 @@ Leader даёт ещё одну переброску на половину пр�
 **Сайдлайн:** Apothecary: 1 × 50k = 50k. Других покупок стафа нет.
 
 **Поощрения:**
-- Blitzer’s Best Kegs: 1 × 50k = **50k**.
+- Нет.
 
 **Контракты и доступное золото:**
 
@@ -1520,15 +1523,15 @@ Leader даёт ещё одну переброску на половину пр�
 | Тренер: Neproxy | -50k | +30k |
 | **Доступно после контрактов** | **1090k** | **300k** |
 
-**Расход Team Budget:** игроки 870 + звёзды 0 + рероллы/стаф 170 + поощрения 50 = **1090 / 1090k**. Остаток **0k**.
+**Расход Team Budget:** игроки 890 + звёзды 0 + рероллы/стаф 170 + поощрения 0 = **1060 / 1090k**. Остаток **30k**.
 
 **Расход Skill Gold:** навыки с Elite/стаками 300 + звёздный налог 0 = **300 / 300k**. Остаток **0k**.
 
-**План игры.** Оба Catchers с Block/Dodge — основные носители и финишеры. Grail с Guard/Mighty Blow и базовыми Block/Dauntless даёт ударную угрозу; второй Grail с Guard поддерживает. Thrower с Leader обеспечивает третий реролл. Squire с Tackle и базовым Wrestle — отборщик против Block/Dodge, Kick Squire помогает растянуть соперника. Keg и аптекарь помогают возвращать численность.
+**План игры.** Оба Catchers с Block/Dodge — основные носители и финишеры. Grail с Guard/Mighty Blow и базовыми Block/Dauntless даёт ударную угрозу; второй Grail с Guard поддерживает. Thrower с Leader обеспечивает третий реролл. Squire с Tackle и базовым Wrestle — отборщик против Block/Dodge, Kick Squire помогает растянуть соперника. Аптекарь помогает возвращать численность.
 
-**Цена выбора / слабое место.** Использован весь лимит трёх Primary-стаков: один Grail и два Catchers. Два купленных реролла плюс Leader, а не четыре условно гарантированных. Второй Thrower без прокачки страхует мяч и передачи; 13 игроков и Keg выбраны вместо лишнего дорогого навыка линейному.
+**Цена выбора / слабое место.** Использован весь лимит трёх Primary-стаков: один Grail и два Catchers. Два купленных реролла плюс Leader, а не четыре условно гарантированных. Второй Thrower без прокачки страхует мяч и передачи; errata ноября 2026 подняла Catcher и Grail на 5k каждый, поэтому Keg снят, чтобы сохранить 13 игроков и аптекаря в Team Budget.
 
-**Сравнение с турнирным образцом.** Сохранены все шесть Knights и два Block/Dodge Catchers. Сняты второстепенные улучшения Squires/Throwers и третий купленный реролл; добавлены Leader, Keg, Tackle/Kick и ударный стак Grail. [Опубликованный BB2025-образец](https://github.com/asantolaria/bloodbowl-my-rosters/blob/0fde8fb5c58bb1584fcf006e5149f99252bde1e4/rosters/eurobowl-2026/eurobowl-26-bretonia-tier6.md). Это ссылка для сравнения, не готовая заявка под ваш пак.
+**Сравнение с турнирным образцом.** Сохранены все шесть Knights и два Block/Dodge Catchers. Сняты второстепенные улучшения Squires/Throwers и третий купленный реролл; добавлены Leader, Tackle/Kick и ударный стак Grail. Keg потерян после errata-удорожания игроков. [Опубликованный BB2025-образец](https://github.com/asantolaria/bloodbowl-my-rosters/blob/0fde8fb5c58bb1584fcf006e5149f99252bde1e4/rosters/eurobowl-2026/eurobowl-26-bretonia-tier6.md). Это ссылка для сравнения, не готовая заявка под ваш пак.
 
 **Проверка: PASS.** 13 постоянных игроков; Secondary 0/3; стаки 3/3. Позиционные лимиты, доступ навыков, оба бюджета и остальные проверки пройдены.
 

@@ -33,6 +33,11 @@ export function SkillModal({ player, position, roster, calc, onSave, onClose }: 
   const canAdd = (skillId: string, type: 'primary' | 'secondary') => {
     const skill = catalog.skills.find((item) => item.id === skillId);
     if (!skill || baseSkills.has(normalizeName(skill.name)) || selectedIds.has(skillId)) return false;
+    // Designer’s Commentary, November 2026: Bullseye and Strong Arm require
+    // the Throw Team-mate or Kick Team-mate Trait.
+    const normalized = normalizeName(skill.name);
+    if ((normalized === 'bullseye' || normalized === 'strongarm') &&
+      !baseSkills.has('throwteammate') && !baseSkills.has('kickteammate')) return false;
     if (selected.length >= 2) return false;
     if (selected.length > 0 && type === 'secondary') return false;
     if (selected.some((item) => item.type === 'secondary')) return false;
@@ -62,12 +67,14 @@ export function SkillModal({ player, position, roster, calc, onSave, onClose }: 
       const normalized = normalizeName(skill.name);
       const isCaptainPro = captain && normalized === 'pro' && !positionBaseSkills.has('pro');
       const isBase = positionBaseSkills.has(normalized);
+      const needsTeamMate = (normalized === 'bullseye' || normalized === 'strongarm') &&
+        !baseSkills.has('throwteammate') && !baseSkills.has('kickteammate');
       const enabled = isSelected || canAdd(skill.id, type);
       const cost = addedSkillCost({ skillId: skill.id, type });
       return (
         <button key={`${type}-${skill.id}`} className={`skill-option ${isSelected ? 'selected' : ''}`} disabled={!enabled} onClick={() => toggle(skill.id, type)}>
           <span className={`category-dot category-${skill.category.toLowerCase()}`}>{skill.category}</span>
-          <span className="skill-option-copy"><strong>{skill.name}{skill.elite && <em title="Elite: +10k">ELITE</em>}</strong><small>{CATEGORY_NAMES[skill.category]} · {type === 'primary' ? 'Primary' : 'Secondary'}{isCaptainPro ? ' · free via Team Captain' : isBase ? ' · already known' : ''}</small></span>
+          <span className="skill-option-copy"><strong>{skill.name}{skill.elite && <em title="Elite: +10k">ELITE</em>}</strong><small>{CATEGORY_NAMES[skill.category]} · {type === 'primary' ? 'Primary' : 'Secondary'}{isCaptainPro ? ' · free via Team Captain' : isBase ? ' · already known' : needsTeamMate ? ' · requires Throw/Kick Team-mate' : ''}</small></span>
           <span className="skill-option-cost">{isSelected ? <Check size={17} /> : isCaptainPro ? 'Free' : `${cost}k`}</span>
         </button>
       );

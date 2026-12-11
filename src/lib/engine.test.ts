@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { canBeTeamCaptain, catalog, getStar, getTeam, hasTeamCaptain } from './catalog';
 import { calculateRoster, isStarEligible, isTeamCaptain, playerAdvancementCost } from './engine';
 import { rosterToText } from './export';
-import { RULE_PACK, starSurcharge } from './rules';
+import { RULE_PACK, getInducements, starSurcharge } from './rules';
 import { createPlayer, createRoster, sanitizeRoster } from './state';
 import type { RosterState } from './types';
 
@@ -47,6 +47,16 @@ describe('catalogue and tier budgets', () => {
     const calc = calculateRoster(createRoster('old-world-alliance'));
     expect(calc.baseTeamBudget).toBe(1080);
     expect(calc.baseSkillBudget).toBe(150);
+  });
+
+  it('gives Dribl and Drull their distinct profiles', () => {
+    const star = getStar('dribl-and-drull')!;
+    const [dribl, drull] = star.members;
+    expect([dribl.name, drull.name]).toEqual(['Dribl', 'Drull']);
+    expect(dribl.skills).toContain('Sneaky Git');
+    expect(dribl.skills).not.toContain('Stab');
+    expect(drull.skills).toContain('Stab');
+    expect(drull.skills).not.toContain('Sneaky Git');
   });
 
   it('uses the requested star surcharges', () => {
@@ -95,6 +105,17 @@ describe('contracts', () => {
     expect(calculateRoster(roster).freeAssistants).toBe(0);
     expect(calculateRoster(roster).freeCheerleaders).toBe(0);
   });
+
+  it('charges Prayers to Nuffle at the November 2026 cost of 25k', () => {
+    const roster = withPlayers('human', 'Human Lineman', 11);
+    const prayers = getInducements(getTeam('human')).find((item) => item.id === 'prayers');
+    expect(prayers).toMatchObject({ cost: 25, max: 3 });
+    const before = calculateRoster(roster).teamCost;
+    roster.inducements = { ...roster.inducements, prayers: 2 };
+    const after = calculateRoster(roster);
+    expect(after.teamCost).toBe(before + 50);
+    expect(after.errors).toEqual([]);
+  });
 });
 
 describe('player advancement', () => {
@@ -136,6 +157,21 @@ describe('player advancement', () => {
     roster.players.push(...withPlayers('goblin', 'Goblin Lineman', 10).players);
     roster.players[0].skills = [{ skillId: 'dirty-player', type: 'primary' }];
     expect(errorIds(roster).some((id) => id.startsWith('skill-duplicate-'))).toBe(true);
+  });
+
+  it('requires the Throw Team-mate or Kick Team-mate Trait for Bullseye and Strong Arm', () => {
+    const roster = withPlayers('orc', 'Orc Thrower', 11);
+    roster.players[0].skills = [{ skillId: 'strong-arm', type: 'secondary' }];
+    roster.players[1].skills = [{ skillId: 'bullseye', type: 'secondary' }];
+    expect(errorIds(roster).filter((id) => id.startsWith('skill-prerequisite-'))).toHaveLength(2);
+  });
+
+  it('allows Bullseye on a position that has the Kick Team-mate Trait', () => {
+    const roster = withPlayers('ogre', 'Ogre Blocker', 10);
+    roster.players.push(...withPlayers('ogre', 'Ogre Runt Punter', 1).players);
+    const punter = roster.players[10];
+    punter.skills = [{ skillId: 'bullseye', type: 'primary' }];
+    expect(errorIds(roster).some((id) => id.startsWith('skill-prerequisite-'))).toBe(false);
   });
 });
 
@@ -265,7 +301,7 @@ describe('team captain', () => {
 
   it.each([
     ['human', 'Human Blitzer', 'Human Lineman', 'mighty-blow'],
-    ['orc', 'Big Un Blocker', 'Orc Lineman', 'tackle'],
+    ['orc', 'Big Un Blocker', 'Orc Lineman', 'juggernaut'],
   ] as const)('grants free Pro for %s without costing budgets, Secondary, or stack slots', (teamId, captainPos, fillerPos, secondSkill) => {
     const roster = withPlayers(teamId, fillerPos, 10);
     const team = getTeam(teamId);

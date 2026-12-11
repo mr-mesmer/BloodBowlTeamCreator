@@ -113,6 +113,12 @@ export function calculateRoster(roster: RosterState): RosterCalculations {
       } else if (isCaptain && normalized === 'pro') {
         errors.push(message(`skill-duplicate-${player.id}-${added.skillId}`, `${position.name}: Pro is already granted for free by Team Captain.`));
       }
+      // Designer’s Commentary, November 2026: Bullseye and Strong Arm require
+      // the Throw Team-mate or Kick Team-mate Trait.
+      if ((normalized === 'bullseye' || normalized === 'strongarm') &&
+        !baseSkills.has('throwteammate') && !baseSkills.has('kickteammate')) {
+        errors.push(message(`skill-prerequisite-${player.id}-${added.skillId}`, `${position.name}: ${skill.name} requires the Throw Team-mate or Kick Team-mate Trait.`));
+      }
       addedNames.add(normalized);
     }
   }
