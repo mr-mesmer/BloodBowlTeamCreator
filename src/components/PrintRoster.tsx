@@ -26,12 +26,18 @@ export function PrintRoster({ roster, calc }: { roster: RosterState; calc: Roste
           if (!position) return null;
           rowNumber += 1;
           const captain = isTeamCaptain(roster, calc.team, player);
-          const added = player.skills.map((item) => {
-            const skill = getSkill(item.skillId);
-            return skill ? `${skill.name} [${item.type === 'primary' ? 'P' : 'S'}${skill.elite ? ', Elite' : ''}]` : '';
-          }).filter(Boolean);
-          const allSkills = [...position.skills, ...(captain ? ['Pro [Team Captain, free]'] : []), ...added];
-          return <tr key={player.id}><td>{rowNumber}</td><td>{player.name || '—'}{captain ? ' (C)' : ''}</td><td>{position.name}</td>{(['MA', 'ST', 'AG', 'PA', 'AV'] as const).map((stat) => <td key={stat}>{position.stats[stat]}</td>)}<td>{allSkills.join(', ')}</td><td>{position.cost}k{playerAdvancementCost(player) > 0 ? ` + ${playerAdvancementCost(player)}k SG` : ''}</td></tr>;
+          const allSkills = [
+            ...position.skills.map((name) => ({ name, selected: false })),
+            ...(captain ? [{ name: 'Pro [Team Captain, free]', selected: false }] : []),
+            ...player.skills.flatMap((item) => {
+              const skill = getSkill(item.skillId);
+              return skill ? [{
+                name: `${skill.name} [${item.type === 'primary' ? 'P' : 'S'}${skill.elite ? ', Elite' : ''}]`,
+                selected: true,
+              }] : [];
+            }),
+          ];
+          return <tr key={player.id}><td>{rowNumber}</td><td>{player.name || '—'}{captain ? ' (C)' : ''}</td><td>{position.name}</td>{(['MA', 'ST', 'AG', 'PA', 'AV'] as const).map((stat) => <td key={stat}>{position.stats[stat]}</td>)}<td>{allSkills.map((skill, index) => <span key={`${skill.name}-${index}`} className={skill.selected ? 'print-added-skill' : undefined}>{index > 0 ? ', ' : ''}{skill.name}</span>)}</td><td>{position.cost}k{playerAdvancementCost(player) > 0 ? ` + ${playerAdvancementCost(player)}k SG` : ''}</td></tr>;
         })}
         {roster.stars.flatMap((hire) => {
           const star = getStar(hire.starId);
