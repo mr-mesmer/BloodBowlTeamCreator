@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ChevronDown, Download, FileJson, FileText, Plus, Printer } from 'lucide-react';
+import { Check, ChevronDown, Copy, Download, FileJson, FileText, Plus, Printer } from 'lucide-react';
 import { BudgetCards, ValidationBar } from './components/Budget';
 import { ExtrasSection } from './components/ExtrasSection';
 import { PrintRoster } from './components/PrintRoster';
@@ -10,9 +10,12 @@ import { canBeTeamCaptain, catalog, getPosition, hasTeamCaptain } from './lib/ca
 import { calculateRoster } from './lib/engine';
 import { downloadJson, downloadText } from './lib/export';
 import { createPlayer, createRoster, sanitizeRoster, touch, uid, CURRENT_ROSTER_KEY } from './lib/state';
+import { getRosterShareUrl, getSharedRosterFromLocation } from './lib/share';
 import type { AddedSkill, RosterState, StaffState } from './lib/types';
 
 function initialRoster(): RosterState {
+  const shared = getSharedRosterFromLocation();
+  if (shared) return shared;
   try {
     const current = localStorage.getItem(CURRENT_ROSTER_KEY);
     if (current) return sanitizeRoster(JSON.parse(current));
@@ -30,11 +33,26 @@ export default function App() {
   const [roster, setRoster] = useState<RosterState>(initialRoster);
   const [skillPlayerId, setSkillPlayerId] = useState<string | null>(null);
   const [exportOpen, setExportOpen] = useState(false);
+  const [copiedShareLink, setCopiedShareLink] = useState(false);
   const exportRef = useRef<HTMLDivElement>(null);
   const calc = useMemo(() => calculateRoster(roster), [roster]);
   const team = calc.team;
+  const shareUrl = useMemo(() => getRosterShareUrl(roster), [roster]);
 
-  useEffect(() => { localStorage.setItem(CURRENT_ROSTER_KEY, JSON.stringify(roster)); }, [roster]);
+  useEffect(() => {
+    localStorage.setItem(CURRENT_ROSTER_KEY, JSON.stringify(roster));
+    if (shareUrl) window.history.replaceState(null, '', shareUrl);
+  }, [roster, shareUrl]);
+
+  const copyShareLink = async () => {
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setCopiedShareLink(true);
+      window.setTimeout(() => setCopiedShareLink(false), 1800);
+    } catch (error) {
+      console.warn('Could not copy share link', error);
+    }
+  };
   useEffect(() => {
     const close = (event: MouseEvent) => {
       if (exportOpen && exportRef.current && !exportRef.current.contains(event.target as Node)) setExportOpen(false);
@@ -104,6 +122,12 @@ export default function App() {
       </header>
 
       <main className="page-container no-print">
+        <section className="share-card" aria-label="Share roster">
+          <div className="share-card-copy"><strong>Share this roster</strong><a href={shareUrl} title={shareUrl}>{shareUrl}</a></div>
+          <button className="button button-secondary share-copy-button" onClick={copyShareLink} aria-label="Copy share link">
+            {copiedShareLink ? <Check size={15} /> : <Copy size={15} />}{copiedShareLink ? 'Copied' : 'Copy link'}
+          </button>
+        </section>
         <section className="setup-card card">
           <div className="team-selector-block">
             <span className="tier-shield"><small>TIER</small>{team.tier}</span>

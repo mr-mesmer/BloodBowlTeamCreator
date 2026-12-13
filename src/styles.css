@@ -52,6 +52,12 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 .autosave-note { margin-left: auto; color: var(--muted); font-size: 10px; }
 .header-actions { display: flex; align-items: center; gap: 7px; }
 .page-container { max-width: 1080px; margin: 0 auto; padding: 24px 20px 56px; }
+.share-card { min-width: 0; display: flex; align-items: center; gap: 16px; margin-bottom: 14px; padding: 11px 14px; border: 1px solid #dfe7e0; border-radius: 10px; background: #f3f7f3; }
+.share-card-copy { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 4px; }
+.share-card-copy strong { color: var(--accent-dark); font-size: 10px; }
+.share-card-copy a { overflow: hidden; color: var(--muted); font-size: 9px; text-decoration: none; text-overflow: ellipsis; white-space: nowrap; }
+.share-card-copy a:hover { color: var(--accent-dark); text-decoration: underline; }
+.share-copy-button { flex-shrink: 0; }
 .builder-main { display: flex; flex-direction: column; gap: 16px; }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
 .card-header { min-height: 66px; padding: 16px 18px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
@@ -318,6 +324,9 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
   .header-actions .button { padding: 0 9px; }
   .header-actions .button-ghost span { display: none; }
   .page-container { padding: 14px 10px 40px; }
+  .share-card { gap: 8px; padding: 9px; }
+  .share-card-copy a { font-size: 8px; }
+  .share-copy-button { padding-inline: 8px; font-size: 9px; }
   .setup-card { grid-template-columns: 1fr; }
   .team-selector-block { border-right: 0; border-bottom: 1px solid var(--line); }
   .setup-fields, .setup-fields:has(.field:nth-child(4)) { grid-template-columns: 1fr; padding: 14px; }
@@ -372,6 +381,7 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
   .print-roster table { width: 100%; border-collapse: collapse; table-layout: fixed; }
   .print-roster th { padding: 4px 3px; background: #3e594b; color: white; font-size: 6.5pt; text-align: left; }
   .print-roster td { padding: 3px; border-bottom: 1px solid #ccd3ce; vertical-align: top; font-size: 6.8pt; line-height: 1.25; }
+  .print-added-skill { padding: 0 2px; border-radius: 2px; background: #f8e9d8; color: #9a4d20; font-weight: 700; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .print-roster th:nth-child(1) { width: 3%; }
   .print-roster th:nth-child(2) { width: 12%; }
   .print-roster th:nth-child(3) { width: 14%; }
