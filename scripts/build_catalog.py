@@ -23,9 +23,9 @@ TIER_NAMES = {
     1: ['Amazon', 'Orc', 'Wood Elf'],
     2: ['Old World Alliance', 'Skaven', 'Underworld Denizens'],
     3: ['Dark Elf', 'High Elf', 'Human', 'Lizardmen', 'Shambling Undead', 'Vampire', 'Snotling'],
-    4: ['Elven Union', 'Necromantic Horror', 'Night Goblin', 'Norse', 'Nurgle', 'Tomb Kings'],
+    4: ['Elven Union', 'Necromantic Horror', 'Night Goblin', 'Norse', 'Nurgle', 'Tomb Kings', 'Bretonnian'],
     5: ['Chaos Chosen', 'Chaos Dwarf', 'Dwarf', 'Imperial Nobility', 'Slann'],
-    6: ['Black Orc', 'Bretonnian', 'Chaos Renegades', 'Gnome', 'Goblin', 'Halfling', 'Khorne'],
+    6: ['Black Orc', 'Chaos Renegades', 'Gnome', 'Goblin', 'Halfling', 'Khorne'],
     7: ['Ogre'],
 }
 TEAM_TIER = {name: tier for tier, names in TIER_NAMES.items() for name in names}

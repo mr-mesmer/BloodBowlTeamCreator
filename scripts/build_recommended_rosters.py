@@ -33,9 +33,9 @@ TIER_TEAMS = {
     1: ['orc', 'wood-elf', 'amazon'],
     2: ['old-world-alliance', 'skaven', 'underworld-denizens'],
     3: ['dark-elf', 'high-elf', 'human', 'lizardmen', 'shambling-undead', 'vampire', 'snotling'],
-    4: ['necromantic-horror', 'norse', 'nurgle', 'tomb-kings', 'night-goblin', 'elven-union'],
+    4: ['necromantic-horror', 'norse', 'nurgle', 'tomb-kings', 'night-goblin', 'elven-union', 'bretonnian'],
     5: ['chaos-chosen', 'chaos-dwarf', 'dwarf', 'imperial-nobility', 'slann'],
-    6: ['black-orc', 'bretonnian', 'chaos-renegades', 'gnome', 'goblin', 'halfling', 'khorne'],
+    6: ['black-orc', 'chaos-renegades', 'gnome', 'goblin', 'halfling', 'khorne'],
     7: ['ogre'],
 }
 BUDGETS = {1: (1080, 120), 2: (1080, 150), 3: (1100, 170), 4: (1120, 200),
