@@ -75,7 +75,8 @@
       "nurgle",
       "tomb-kings",
       "night-goblin",
-      "elven-union"
+      "elven-union",
+      "bretonnian"
     ],
     "5": [
       "chaos-chosen",
@@ -86,7 +87,6 @@
     ],
     "6": [
       "black-orc",
-      "bretonnian",
       "chaos-renegades",
       "gnome",
       "goblin",
@@ -172,8 +172,8 @@
     }
   ],
   "inputs": {
-    "catalogSha256": "231cab69ecc5a1eb789d03b500884ef90b158a3a3ca36f4d81f1d215a54b260c",
-    "choicesSha256": "b0b73a5bd48d81e077d8ebf862ec37780653bfd82f73c2041eaa6d797e5a78d0"
+    "catalogSha256": "27c8434685b03196e8c0d7cc86130def2a544e2a20e5fb227b64090dcafb253f",
+    "choicesSha256": "2d0e64b9b49befa8aa7f6206ae9ca010a4ae815cfda42b9d67ef80b2ff355de4"
   },
   "allValid": true,
   "count": 32,
@@ -2161,22 +2161,22 @@
     {
       "teamId": "bretonnian",
       "teamName": "Bretonnian",
-      "tier": 6,
+      "tier": 4,
       "valid": true,
-      "baseTeamBudget": 1160,
-      "baseSkillBudget": 260,
-      "teamBudget": 1090,
-      "skillBudget": 300,
+      "baseTeamBudget": 1120,
+      "baseSkillBudget": 200,
+      "teamBudget": 1050,
+      "skillBudget": 240,
       "playersCost": 890,
       "starsCost": 0,
-      "staffCost": 170,
+      "staffCost": 120,
       "inducementsCost": 0,
-      "teamCost": 1060,
-      "advancementCost": 300,
+      "teamCost": 1010,
+      "advancementCost": 230,
       "starSurcharge": 0,
-      "skillCost": 300,
-      "teamRemaining": 30,
-      "skillRemaining": 0,
+      "skillCost": 230,
+      "teamRemaining": 40,
+      "skillRemaining": 10,
       "playerCount": 13,
       "regularPlayerCount": 13,
       "starMemberCount": 0,

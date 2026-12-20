@@ -1,7 +1,7 @@
 {
   "version": 1,
   "id": "recommended-bretonnian",
-  "name": "Bretonnian — Два Blodge Catchers, ударный Grail и Wrestle-линия",
+  "name": "Bretonnian — Два Blodge Catchers, ударный Grail и Leader",
   "coach": "",
   "teamId": "bretonnian",
   "league": "Old World Classic",
@@ -27,12 +27,7 @@
       "id": "recommended-bretonnian-02",
       "positionId": "bretonnian-3",
       "name": "",
-      "skills": [
-        {
-          "skillId": "guard",
-          "type": "primary"
-        }
-      ]
+      "skills": []
     },
     {
       "id": "recommended-bretonnian-03",
@@ -85,23 +80,13 @@
       "id": "recommended-bretonnian-07",
       "positionId": "bretonnian-0",
       "name": "",
-      "skills": [
-        {
-          "skillId": "tackle",
-          "type": "primary"
-        }
-      ]
+      "skills": []
     },
     {
       "id": "recommended-bretonnian-08",
       "positionId": "bretonnian-0",
       "name": "",
-      "skills": [
-        {
-          "skillId": "kick",
-          "type": "primary"
-        }
-      ]
+      "skills": []
     },
     {
       "id": "recommended-bretonnian-09",
@@ -137,7 +122,7 @@
   "stars": [],
   "staff": {
     "rerolls": 2,
-    "apothecary": 1,
+    "apothecary": 0,
     "assistants": 0,
     "cheerleaders": 0,
     "fans": 0

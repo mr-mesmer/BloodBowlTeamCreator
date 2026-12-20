@@ -1839,7 +1839,7 @@
     },
     {
       "teamId": "bretonnian",
-      "title": "Два Blodge Catchers, ударный Grail и Wrestle-линия",
+      "title": "Два Blodge Catchers, ударный Grail и Leader",
       "league": "Old World Classic",
       "favoured": "",
       "groups": [
@@ -1854,9 +1854,7 @@
         {
           "positionId": "bretonnian-3",
           "count": 1,
-          "skills": [
-            "guard"
-          ]
+          "skills": []
         },
         {
           "positionId": "bretonnian-1",
@@ -1880,28 +1878,14 @@
         },
         {
           "positionId": "bretonnian-0",
-          "count": 1,
-          "skills": [
-            "tackle"
-          ]
-        },
-        {
-          "positionId": "bretonnian-0",
-          "count": 1,
-          "skills": [
-            "kick"
-          ]
-        },
-        {
-          "positionId": "bretonnian-0",
-          "count": 5,
+          "count": 7,
           "skills": []
         }
       ],
       "stars": [],
       "staff": {
         "rerolls": 2,
-        "apothecary": 1,
+        "apothecary": 0,
         "assistants": 0,
         "cheerleaders": 0,
         "fans": 0
@@ -1915,10 +1899,10 @@
       "captain": null,
       "reference": "https://github.com/asantolaria/bloodbowl-my-rosters/blob/0fde8fb5c58bb1584fcf006e5149f99252bde1e4/rosters/eurobowl-2026/eurobowl-26-bretonia-tier6.md",
       "analysis": {
-        "priority": "Воспользоваться тем, что Squires уже имеют Wrestle: не покупать им массово Block. Оба Catchers должны стать устойчивыми носителями, Grail Knights — давать поддержки и хотя бы одну качественную ударную роль; по errata ноября 2026 Grail стал ST4.",
-        "plan": "Оба Catchers с Block/Dodge — основные носители и финишеры. Grail с Guard/Mighty Blow и базовыми Block/Dauntless даёт ударную угрозу; второй Grail с Guard поддерживает. Thrower с Leader обеспечивает третий реролл. Squire с Tackle и базовым Wrestle — отборщик против Block/Dodge, Kick Squire помогает растянуть соперника. Аптекарь помогает возвращать численность.",
-        "tradeoff": "Использован весь лимит трёх Primary-стаков: один Grail и два Catchers. Два купленных реролла плюс Leader, а не четыре условно гарантированных. Второй Thrower без прокачки страхует мяч и передачи; errata ноября 2026 подняла Catcher и Grail на 5k каждый, поэтому Keg снят, чтобы сохранить 13 игроков и аптекаря в Team Budget.",
-        "comparison": "Сохранены все шесть Knights и два Block/Dodge Catchers. Сняты второстепенные улучшения Squires/Throwers и третий купленный реролл; добавлены Leader, Tackle/Kick и ударный стак Grail. Keg потерян после errata-удорожания игроков."
+        "priority": "В тире 4 сохранить ключевые позиции — обоих Grail Knights, двух Catchers и двух Throwers — и получить надёжных носителей мяча, не выходя за 200k базового Skill Gold.",
+        "plan": "Оба Catchers с Block/Dodge — основные носители и финишеры. Grail с Guard/Mighty Blow и базовыми Block/Dauntless даёт ударную угрозу; второй Grail остаётся без улучшений. Thrower с Leader обеспечивает дополнительную переброску. Два купленных реролла сохраняют устойчивость состава из 13 игроков; аптекарь снят ради бюджета тира 4.",
+        "tradeoff": "Три Primary-стака оставлены на ударном Grail и обоих Catchers; Leader — единственное отдельное улучшение. Чтобы уложиться в тир 4, сняты Guard со второго Grail, а также Tackle, Kick и аптекарь. Azzik и Neproxy поднимают Skill Gold до 240k; ростер использует 230k и имеет 10k остатка.",
+        "comparison": "От опубликованной сборки сохранены все шесть Knights, оба Blodge Catchers, Leader и два купленных реролла. Состав пересчитан для тира 4: упрощены второй Grail и Squires, аптекарь снят, чтобы пройти по Team Budget и Skill Gold без звёзд и без Flowing Funds."
       }
     },
     {
